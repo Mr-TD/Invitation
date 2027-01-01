@@ -3,450 +3,675 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dharmik & Ankitana Lagna Nimantran — 26 January 2027, Bhavnagar">
-    <meta name="theme-color" content="#800020">
-    <title>Dharmik & Ankita — Lagna Nimantran 💍</title>
+    <meta name="description" content="ચિ. ધાર્મિક ત્રિવેદી અને ચિ. અંકિતા પંડ્યા — શુભ વિવાહ આમંત્રણ | ૨૬ જાન્યુઆરી ૨૦૨૭ • ભાવનગર">
+    <meta name="theme-color" content="#5C1216">
+    <title>ધાર્મિક સંગ અંકિતા — શુભ વિવાહ | ૨૬ જાન્યુઆરી ૨૦૨૭ 💍</title>
 
+    <!-- Google Fonts (Gujarati + Royal Display Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Rasa:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css?v=20270117">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 </head>
-<body>
+<body class="gate-locked">
 
-    <!-- ============ PRELOADER ============ -->
-    <div id="preloader">
-        <div class="preloader-mandala-wrap">
-            <div class="preloader-ring ring1"></div>
-            <div class="preloader-ring ring2"></div>
-            <div class="preloader-ring ring3"></div>
-            <div class="preloader-center-icon">🕉️</div>
-        </div>
-        <div class="preloader-name">Dharmik &amp; <span class="bride-font">Ankita</span></div>
-        <div class="preloader-sub">Shubh Vivah • 26 January 2027</div>
-        <div class="preloader-dots">
-            <span></span><span></span><span></span>
-        </div>
-    </div>
+    <!-- ============ BACKGROUND MUSIC AUDIO ============ -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_24e05b5ee2.mp3?filename=indian-traditional-sitar-ambient-10903.mp3" type="audio/mpeg">
+    </audio>
 
-    <!-- ============ FLOATING PETALS ============ -->
-    <div class="floating-petals"></div>
-
-    <!-- ============ PARTICLE CANVAS ============ -->
-    <canvas id="particle-canvas"></canvas>
-
-    <!-- ============ MUSIC TOGGLE ============ -->
-    <button class="music-toggle" id="musicToggle" title="સંગીત ચાલુ/બંધ">
+    <!-- Floating Audio Control (Top-Right) -->
+    <button class="music-toggle" id="musicToggle" aria-label="મંગલ શરણાઈ સંગીત ચાલુ/બંધ કરો" title="મંગલ શરણાઈ સંગીત">
         <div class="bars">
             <span></span><span></span><span></span><span></span>
         </div>
+        <span class="music-note-icon">🎵</span>
     </button>
-    <audio id="bg-music" loop preload="auto"></audio>
-
-    <!-- ============ NAVIGATION ============ -->
-    <nav class="nav-container" id="mainNav">
-        <div class="menu-toggle" id="menuToggle">
-            <span></span><span></span><span></span>
-        </div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">મુખ્ય</a></li>
-            <li><a href="#couple">યુગ્મ</a></li>
-            <li><a href="#events">કાર્યક્રમ</a></li>
-            <li><a href="#venue">સ્થળ</a></li>
-            <li><a href="#rsvp">RSVP</a></li>
-        </ul>
-    </nav>
 
     <!-- ============================================================
-         SECTION 1 — HERO
+         1. BLUSH-ROSE & WINE-MAROON DOUBLE-DOOR ENTRANCE
     ============================================================ -->
-    <section id="home" class="hero-section">
-        <!-- Animated mandala rings -->
-        <div class="hero-mandala hero-mandala-1"></div>
-        <div class="hero-mandala hero-mandala-2"></div>
-        <div class="hero-mandala hero-mandala-3"></div>
-        <!-- Dot grid pattern -->
-        <div class="hero-bg-pattern"></div>
+    <div id="gateOverlay" class="gate-overlay" role="dialog" aria-label="શુભ વિવાહ નિમંત્રણ">
+        <!-- DOUBLE BLUSH-ROSE FOLDING DOORS WITH TRADITIONAL INDIAN MOTIFS -->
+        <div class="ivory-doors-stage" id="ivoryDoorsStage">
+            <!-- Reusable Traditional Gujarati Kankotri SVG Symbols -->
+            <svg class="door-svg-defs" width="0" height="0" aria-hidden="true">
+                <defs>
+                    <linearGradient id="doorGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#DFB66A"/>
+                        <stop offset="50%" stop-color="#B68034"/>
+                        <stop offset="100%" stop-color="#89591E"/>
+                    </linearGradient>
+                    <linearGradient id="doorWine" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#8A1C2C"/>
+                        <stop offset="100%" stop-color="#580C18"/>
+                    </linearGradient>
+                    <!-- Corner Paisley (Kairi) & Lotus Filigree -->
+                    <g id="doorCornerKairi">
+                        <path d="M8,8 L150,8 Q92,14 54,54 Q14,92 8,150 Z" fill="none" stroke="url(#doorGold)" stroke-width="1.3" opacity="0.5"/>
+                        <path d="M22,22 C54,18 76,34 68,58 C60,78 36,80 34,62 C32,48 48,44 52,54" fill="none" stroke="url(#doorGold)" stroke-width="1.6"/>
+                        <path d="M20,24 Q14,68 42,96 Q24,108 16,136" fill="none" stroke="url(#doorWine)" stroke-width="1.3" opacity="0.72" stroke-linecap="round"/>
+                        <path d="M24,20 Q68,14 96,42 Q108,24 136,16" fill="none" stroke="url(#doorWine)" stroke-width="1.3" opacity="0.72" stroke-linecap="round"/>
+                        <!-- Delicate Rose/Lotus Buds -->
+                        <circle cx="52" cy="54" r="4" fill="url(#doorWine)" opacity="0.8"/>
+                        <circle cx="98" cy="36" r="5" fill="url(#doorGold)" opacity="0.78"/>
+                        <circle cx="36" cy="98" r="5" fill="url(#doorGold)" opacity="0.78"/>
+                        <circle cx="120" cy="22" r="3" fill="url(#doorWine)" opacity="0.75"/>
+                        <circle cx="22" cy="120" r="3" fill="url(#doorWine)" opacity="0.75"/>
+                    </g>
+                    <!-- Hanging Traditional Pearl-Lotus Latkan & Brass Bell -->
+                    <g id="doorHangingLatkan">
+                        <line x1="36" y1="0" x2="36" y2="34" stroke="url(#doorGold)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                        <circle cx="36" cy="38" r="4" fill="#FFFDF8" stroke="url(#doorGold)" stroke-width="1.2"/>
+                        <line x1="36" y1="42" x2="36" y2="62" stroke="url(#doorGold)" stroke-width="1.4"/>
+                        <!-- Marigold / Lotus Bead -->
+                        <path d="M24,68 Q36,54 48,68 Q36,78 24,68 Z" fill="url(#doorWine)" opacity="0.9"/>
+                        <circle cx="36" cy="68" r="4" fill="#F2C879"/>
+                        <line x1="36" y1="76" x2="36" y2="96" stroke="url(#doorGold)" stroke-width="1.4"/>
+                        <!-- Brass Bell (Ghantadi) -->
+                        <path d="M22,120 Q24,98 36,96 Q48,98 50,120 Z" fill="url(#doorGold)"/>
+                        <ellipse cx="36" cy="120" rx="15" ry="3.5" fill="#89591E"/>
+                        <circle cx="36" cy="126" r="3.5" fill="#FFFDF8" stroke="url(#doorGold)" stroke-width="1.2"/>
+                        <!-- Pearl Tassels -->
+                        <circle cx="28" cy="130" r="2.2" fill="#FFFDF8"/>
+                        <circle cx="44" cy="130" r="2.2" fill="#FFFDF8"/>
+                    </g>
+                    <!-- Traditional Gujarati Jharokha Arch + Mangal Kalash & Peacock -->
+                    <g id="doorMangalKalash">
+                        <!-- Faint Sacred Mandala Halo -->
+                        <circle cx="110" cy="150" r="78" fill="none" stroke="url(#doorGold)" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+                        <circle cx="110" cy="150" r="64" fill="none" stroke="url(#doorWine)" stroke-width="0.9" opacity="0.28"/>
+                        <!-- Jharokha Cusped Arch Frame -->
+                        <path d="M36,248 L36,118 Q54,96 74,94 Q90,68 110,56 Q130,68 146,94 Q166,96 184,118 L184,248 Z"
+                              fill="rgba(255, 250, 246, 0.42)" stroke="url(#doorGold)" stroke-width="1.6"/>
+                        <path d="M44,242 L44,122 Q60,102 78,100 Q92,76 110,66 Q128,76 142,100 Q160,102 176,122 L176,242 Z"
+                              fill="none" stroke="url(#doorWine)" stroke-width="0.9" opacity="0.45"/>
+                        <!-- Perched Peacocks Flanking the Arch -->
+                        <g fill="url(#doorGold)" opacity="0.88">
+                            <path d="M44,96 Q32,84 36,72 Q42,68 46,74 Q42,78 44,86 Q56,88 64,96 Z"/>
+                            <path d="M176,96 Q188,84 184,72 Q178,68 174,74 Q178,78 176,86 Q164,88 156,96 Z"/>
+                        </g>
+                        <!-- Asopalav Mango Leaves -->
+                        <g fill="#5C7D46" opacity="0.9">
+                            <path d="M110,148 Q84,118 76,136 Q88,150 110,148 Z"/>
+                            <path d="M110,148 Q136,118 144,136 Q132,150 110,148 Z"/>
+                            <path d="M110,146 Q94,108 106,102 Q114,122 110,146 Z"/>
+                            <path d="M110,146 Q126,108 114,102 Q106,122 110,146 Z"/>
+                        </g>
+                        <!-- Sacred Coconut (Shreefal) -->
+                        <ellipse cx="110" cy="142" rx="16" ry="18" fill="#8C5327" stroke="#683B18" stroke-width="1.2"/>
+                        <path d="M102,135 Q110,131 118,135" fill="none" stroke="#DFB66A" stroke-width="1.2"/>
+                        <!-- Mangal Kalash Pot -->
+                        <ellipse cx="110" cy="154" rx="20" ry="5" fill="url(#doorGold)" stroke="#7B4E18" stroke-width="1"/>
+                        <path d="M94,158 Q74,174 82,202 Q90,220 110,220 Q130,220 138,202 Q146,174 126,158 Z"
+                              fill="url(#doorGold)" stroke="#7B4E18" stroke-width="1.3"/>
+                        <!-- Kalash Neck & Base -->
+                        <path d="M90,176 Q110,184 130,176" fill="none" stroke="url(#doorWine)" stroke-width="1.8"/>
+                        <path d="M88,220 L132,220 L136,228 L84,228 Z" fill="#A67431"/>
+                        <!-- Sacred Swastik on Kalash -->
+                        <g stroke="url(#doorWine)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                            <path d="M110,184 L110,206 M99,195 L121,195"/>
+                            <path d="M110,184 L119,184 M121,195 L121,204 M110,206 L101,206 M99,195 L99,186"/>
+                        </g>
+                        <!-- Festive Diyas Flanking Kalash -->
+                        <text x="64" y="226" text-anchor="middle" font-size="18">🪔</text>
+                        <text x="156" y="226" text-anchor="middle" font-size="18">🪔</text>
+                    </g>
+                </defs>
+            </svg>
 
-        <!-- Animated corner ornaments -->
-        <div class="corner-ornament corner-tl">✿</div>
-        <div class="corner-ornament corner-tr">✿</div>
-        <div class="corner-ornament corner-bl">✿</div>
-        <div class="corner-ornament corner-br">✿</div>
-
-        <!-- Kalash icons animated -->
-        <div class="hero-kalash hero-kalash-left">🪔</div>
-        <div class="hero-kalash hero-kalash-right">🪔</div>
-
-        <div class="hero-content">
-            <div class="hero-om animate-pop">🕉️</div>
-            <div class="hero-subtitle-top animate-fade-up" style="animation-delay:0.5s">
-                ॥ શ્રી ગણેશાય નમઃ ॥
-            </div>
-
-            <div class="hero-tagline-top animate-fade-up" style="animation-delay:0.9s">
-                Trivedi Parivar, Bhavnagar<br>
-                <small>તરફથી સાદર — Shubh Vivah Nimantran</small>
-            </div>
-
-            <div class="hero-names-block">
-                <span class="hero-name name-groom animate-slide-left" style="animation-delay:1.4s">Dharmik</span>
-                <span class="hero-ampersand animate-pop" style="animation-delay:2s">&</span>
-                <span class="hero-name name-bride animate-slide-right" style="animation-delay:1.4s">Ankita</span>
-            </div>
-
-            <div class="hero-divider animate-expand" style="animation-delay:2.5s"></div>
-
-            <p class="hero-date-line animate-fade-up" style="animation-delay:2.9s">
-                📅 &nbsp;૨૬ · ૦૧ · ૨૦૨૭ &nbsp;|&nbsp; Mangalvar
-            </p>
-            <p class="hero-venue-line animate-fade-up" style="animation-delay:3.2s">
-                📍 Saptapadi Hall, Bhavnagar
-            </p>
-        </div>
-
-        <div class="scroll-indicator animate-fade-up" style="animation-delay:3.8s">
-            <span>Scroll</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 2 — FORMAL GUJARATI INVITATION CARD
-    ============================================================ -->
-    <section class="section invitation-section" id="invitation">
-        <div class="section-header reveal">
-            <span class="section-icon">🙏</span>
-            <h2 class="section-title">લગ્ન નિમંત્રણ</h2>
-            <div class="section-divider">
-                <span class="line"></span><span class="diamond">◆</span><span class="line"></span>
-            </div>
-        </div>
-
-        <div class="invitation-card reveal delay-2">
-
-            <!-- Animated diyas top -->
-            <div class="diya-container">
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-            </div>
-
-            <p class="inv-shlok reveal delay-1">
-                ॥ श्री गणेशाय नमः ॥<br>
-                <span class="inv-shlok-gu">ॐ ऊँ शान્તિઃ शान્તિઃ शान્તિઃ</span>
-            </p>
-
-            <div class="inv-family-block reveal delay-2">
-                <p class="inv-parents">
-                    <span class="inv-label">માતા-પિતા:</span><br>
-                    <strong>શ્રી નીલેષભાઈ હર્ષદરાઈ ત્રિવેદી</strong><br>
-                    &amp; <strong>સૌ. વંદનાબેન નીલેષભાઈ ત્રિવેદી</strong>
-                </p>
-                <p class="inv-native">ત્રિવેદી પરિવાર, ભાવનગર</p>
-            </div>
-
-            <p class="inv-request reveal delay-3">
-                આ નિમ્ન દ્વારા જણાવવામાં આવે છે કે અમારા <strong>સુપુત્ર</strong>
-            </p>
-
-            <div class="inv-groom-name reveal delay-3">Dharmik</div>
-
-            <p class="inv-request reveal delay-4">
-                તથા ભાવનગર-વડોદરાનાં
-            </p>
-
-            <div class="inv-bride-block reveal delay-4">
-                <p class="inv-bride-parents">
-                    <strong>શ્રી અમિતભાઈ જીતેન્દ્રભાઈ પંડ્યા</strong> &amp; <strong>સૌ. હેતલબેન અમિતભાઈ પંડ્યા</strong><br>
-                    <small>( પંડ્યા પરિવાર, વડોદરા )</small>
-                </p>
-                <p class="inv-request">ની <strong>સુકન્યા</strong></p>
-                <div class="inv-bride-name reveal delay-5">Ankita</div>
-            </div>
-
-            <p class="inv-request reveal delay-5" style="font-size:1.3rem; color: var(--maroon);">
-                ના <strong>શુભ લગ્ન</strong> પ્રસંગે<br>
-                આપ સૌને સ-પરિવાર <em>સાદર નિમંત્રણ</em> છે.
-            </p>
-
-            <div class="inv-date-box reveal delay-6">
-                <span class="inv-date-icon">📅</span>
-                <span class="inv-date-text">
-                    <strong>26 January 2027 (Mangalvar)</strong><br>
-                    <small>Lagna Muhurat: 11:00 AM Onwards</small>
-                </span>
-            </div>
-
-            <!-- Diyas bottom -->
-            <div class="diya-container" style="margin-top:30px;">
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-                <div class="diya"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-body"></div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 3 — THE COUPLE
-    ============================================================ -->
-    <section id="couple" class="section couple-section">
-        <div class="section-header reveal">
-            <span class="section-icon">💑</span>
-            <h2 class="section-title section-title-alt">વર-કન્યા</h2>
-            <div class="section-divider">
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
-                <span class="diamond" style="color:var(--gold-light)">◆</span>
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
-            </div>
-        </div>
-
-        <div class="couple-container">
-            <!-- GROOM -->
-            <div class="couple-person reveal-left delay-2">
-                <div class="couple-photo-frame groom-frame">
-                    <div class="couple-photo">🤵</div>
+            <!-- Left Blush-Rose Door Panel -->
+            <div class="ivory-door ivory-door-left" id="ivoryDoorLeft">
+                <div class="door-molding-outer">
+                    <div class="door-molding-inner">
+                        <!-- Top Toran Lace Border -->
+                        <div class="door-top-lace"></div>
+                        <!-- Top-Left Corner Kairi & Hanging Bell -->
+                        <svg class="door-corner-svg corner-top-left" viewBox="0 0 160 160" aria-hidden="true">
+                            <use href="#doorCornerKairi"/>
+                        </svg>
+                        <svg class="door-latkan-svg latkan-left" viewBox="0 0 72 140" aria-hidden="true">
+                            <use href="#doorHangingLatkan"/>
+                        </svg>
+                        <!-- Left Side Mangal Kalash Jharokha -->
+                        <svg class="door-kalash-svg kalash-left" viewBox="0 0 220 265" aria-hidden="true">
+                            <use href="#doorMangalKalash"/>
+                        </svg>
+                        <!-- Bottom-Left Corner Kairi -->
+                        <svg class="door-corner-svg corner-bottom-left" viewBox="0 0 160 160" aria-hidden="true">
+                            <use href="#doorCornerKairi"/>
+                        </svg>
+                    </div>
                 </div>
-                <h3 class="couple-name">Dharmik Trivedi</h3>
-                <p class="couple-role">🌸 વર — The Groom</p>
-                <p class="couple-parents">
-                    <strong>માતા-પિતા:</strong><br>
-                    શ્રી નીલેષભાઈ &amp; સૌ. વંદનાબેન ત્રિવેદી<br>
-                    <small>ત્રિવેદી પરિવાર, ભાવનગર</small>
-                </p>
             </div>
-
-            <div class="couple-heart reveal-scale delay-3">💕</div>
-
-            <!-- BRIDE -->
-            <div class="couple-person reveal-right delay-4">
-                <div class="couple-photo-frame bride-frame">
-                    <div class="couple-photo">👰</div>
-                </div>
-                <h3 class="couple-name couple-name-bride">Ankita Pandya</h3>
-                <p class="couple-role">🌺 કન્યા — The Bride</p>
-                <p class="couple-parents">
-                    <strong>માતા-પિતા:</strong><br>
-                    શ્રી અમિતભાઈ જીતેન્દ્રભાઈ &amp; સૌ. હેતલબેન પંડ્યા<br>
-                    <small>પંડ્યા પરિવાર, વડોદરા</small>
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 4 — COUNTDOWN
-    ============================================================ -->
-    <section class="section countdown-section">
-        <div class="section-header reveal">
-            <span class="section-icon">⏳</span>
-            <h2 class="section-title">લગ્ન સુધી...</h2>
-            <div class="section-divider">
-                <span class="line"></span><span class="diamond">◆</span><span class="line"></span>
-            </div>
-        </div>
-        <div class="countdown-container">
-            <div class="countdown-item reveal-scale delay-1">
-                <div class="countdown-number" id="countdown-days">--</div>
-                <div class="countdown-label">દિવસ</div>
-            </div>
-            <div class="countdown-item reveal-scale delay-2">
-                <div class="countdown-number" id="countdown-hours">--</div>
-                <div class="countdown-label">કલાક</div>
-            </div>
-            <div class="countdown-item reveal-scale delay-3">
-                <div class="countdown-number" id="countdown-minutes">--</div>
-                <div class="countdown-label">મિનિટ</div>
-            </div>
-            <div class="countdown-item reveal-scale delay-4">
-                <div class="countdown-number" id="countdown-seconds">--</div>
-                <div class="countdown-label">સેકન્ડ</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 5 — EVENTS TIMELINE
-    ============================================================ -->
-    <section id="events" class="section events-section">
-        <div class="section-header reveal">
-            <span class="section-icon">🎉</span>
-            <h2 class="section-title">લગ્ન પ્રસંગ</h2>
-            <p class="section-sub reveal delay-1">25 &amp; 26 January 2027 · Bhavnagar</p>
-            <div class="section-divider">
-                <span class="line"></span><span class="diamond">◆</span><span class="line"></span>
-            </div>
-        </div>
-
-        <div class="timeline">
-
-            <!-- Mandap Muhurat -->
-            <div class="timeline-item reveal-left delay-1">
-                <div class="event-card">
-                    <span class="event-icon">🏮</span>
-                    <h3 class="event-name">મંડપ મુહૂર્ત</h3>
-                    <p class="event-date">25 January 2027 (Ravivar)</p>
-                    <p class="event-time">⏰ સવારે 9:00 વાગ્યે</p>
-                    <p class="event-venue">Saptapadi Hall<br><small>Kaliyabid, Bhavnagar</small></p>
+            <!-- Right Blush-Rose Door Panel -->
+            <div class="ivory-door ivory-door-right" id="ivoryDoorRight">
+                <div class="door-molding-outer">
+                    <div class="door-molding-inner">
+                        <!-- Top Toran Lace Border -->
+                        <div class="door-top-lace"></div>
+                        <!-- Top-Right Corner Kairi & Hanging Bell -->
+                        <svg class="door-corner-svg corner-top-right" viewBox="0 0 160 160" aria-hidden="true">
+                            <use href="#doorCornerKairi"/>
+                        </svg>
+                        <svg class="door-latkan-svg latkan-right" viewBox="0 0 72 140" aria-hidden="true">
+                            <use href="#doorHangingLatkan"/>
+                        </svg>
+                        <!-- Right Side Mangal Kalash Jharokha -->
+                        <svg class="door-kalash-svg kalash-right" viewBox="0 0 220 265" aria-hidden="true">
+                            <use href="#doorMangalKalash"/>
+                        </svg>
+                        <!-- Bottom-Right Corner Kairi -->
+                        <svg class="door-corner-svg corner-bottom-right" viewBox="0 0 160 160" aria-hidden="true">
+                            <use href="#doorCornerKairi"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
 
-            <!-- Haldi Pithi -->
-            <div class="timeline-item reveal-right delay-2">
-                <div class="event-card">
-                    <span class="event-icon">🌻</span>
-                    <h3 class="event-name">હળદી / પીઠી</h3>
-                    <p class="event-date">25 January 2027 (Ravivar)</p>
-                    <p class="event-time">⏰ બપોરે 4:00 વાગ્યે</p>
-                    <p class="event-venue">Saptapadi Hall<br><small>Kaliyabid, Bhavnagar</small></p>
+            <!-- Door Front Typography & Tap Medallion (Matches Photo 1) -->
+            <div class="door-front-overlay" id="doorFrontOverlay">
+                <div class="door-eyebrow">
+                    <span class="eyebrow-swirl">❦</span>
+                    <span class="eyebrow-fancy-text">આમંત્રણ</span>
+                    <span class="eyebrow-swirl eyebrow-swirl-r">❦</span>
+                </div>
+
+                <div class="door-couple-script">
+                    <span class="door-name">ધાર્મિક</span>
+                    <span class="door-amp">સંગ</span>
+                    <span class="door-name">અંકિતા</span>
+                </div>
+
+                <div class="door-date-rule"></div>
+                <div class="door-date-line">૨૬ જાન્યુઆરી ૨૦૨૭</div>
+
+                <!-- Circular Medallion Button with Large Lord Ganpati Image -->
+                <button type="button" class="door-tap-medallion" id="gateOpenBtn" aria-label="આમંત્રણ ખોલવા ટૅપ કરો">
+                    <span class="medallion-halo"></span>
+                    <span class="medallion-crest" aria-hidden="true">
+                        <img src="images/ganpati.png?v=20270101" alt="શ્રી ગણેશજી" class="medallion-ganesha-img">
+                    </span>
+                    <span class="medallion-tap-label">ખોલવા ટૅપ કરો</span>
+                </button>
+
+                <!-- Nimantrak & Home Address (Front Page) -->
+                <div class="door-nimantrak-card">
+                    <p class="door-nimantrak-line">
+                        <span class="door-meta-label">નિમંત્રક :</span>
+                        <span class="door-meta-strong">શ્રી નીલેશભાઈ હર્ષદરાય ત્રિવેદી</span>
+                        <a href="tel:+919375008285" class="door-meta-phone">(૯૩૭૫૦૦૮૨૮૫)</a>
+                    </p>
+                    <p class="door-address-line">
+                        <span class="door-meta-label">સરનામું :</span>
+                        <span>સી.એમ. ૬૫૦, શાંતિનગર-૧, કાળિયાબીડ, ભાવનગર - ૩૬૪૦૦૨</span>
+                    </p>
                 </div>
             </div>
-
-            <!-- Sangeet Garba -->
-            <div class="timeline-item reveal-left delay-3">
-                <div class="event-card">
-                    <span class="event-icon">🎵</span>
-                    <h3 class="event-name">સંગીત &amp; ગરબા</h3>
-                    <p class="event-date">25 January 2027 (Ravivar)</p>
-                    <p class="event-time">⏰ રાત્રે 9:00 વાગ્યે</p>
-                    <p class="event-venue">Saptapadi Hall<br><small>Kaliyabid, Bhavnagar</small></p>
-                </div>
-            </div>
-
-            <!-- Wedding Ceremony — HIGHLIGHTED -->
-            <div class="timeline-item reveal-right delay-4">
-                <div class="event-card event-card-main">
-                    <span class="event-icon">💒</span>
-                    <h3 class="event-name">શુભ વિવાહ</h3>
-                    <p class="event-date">26 January 2027 (Mangalvar)</p>
-                    <p class="event-time">⏰ સવારે 11:00 વાગ્યે</p>
-                    <p class="event-venue">Saptapadi Hall<br><small>Near Sardar Patel Institute, Kaliyabid, Bhavnagar</small></p>
-                    <div class="event-badge">Main Event</div>
-                </div>
-            </div>
-
         </div>
-    </section>
+    </div>
 
     <!-- ============================================================
-         SECTION 6 — VENUE + MAP
+         2. ROYAL CRIMSON & GOLD GANESHA HERO SANCTUARY (Scrolls into Content)
     ============================================================ -->
-    <section id="venue" class="section venue-section">
-        <div class="section-header reveal">
-            <span class="section-icon">🏛️</span>
-            <h2 class="section-title section-title-alt">કાર્યક્રમ સ્થળ</h2>
-            <div class="section-divider">
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
-                <span class="diamond" style="color:var(--gold-light)">◆</span>
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
-            </div>
-        </div>
+    <section id="hero" class="hero-crimson-sanctuary">
+        <div class="gate-paper-grain"></div>
+        <canvas id="gateParticlesCanvas" class="gate-particles-canvas"></canvas>
 
-        <div class="venue-container">
-            <div class="venue-info reveal-left delay-2">
-                <h3 class="venue-name">Saptapadi Hall</h3>
-                <p class="venue-address">
-                    📍 Saptapadi Hall,<br>
-                    Near Sardar Patel Institute,<br>
-                    Kaliyabid, Bhavnagar,<br>
-                    Gujarat — 364004<br><br>
-                    📅 25 &amp; 26 January 2027
-                </p>
-                <a href="https://maps.app.goo.gl/ccJV1pyCWt7XWE1i8" target="_blank" class="venue-btn">
-                    🗺️ Google Maps પર ખોલો
-                </a>
-            </div>
+        <main class="gate-reveal-card" id="gateRevealCard" aria-live="polite">
+            <div class="reveal-arch-border">
+                <div class="toran-garland">🌼 🌺 🪷 🌺 🌼</div>
 
-            <div class="venue-map reveal-right delay-3">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.4!2d72.1521!3d21.7645!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395f5215b1dcd4b7%3A0xa6ad22d4a0a04c73!2sSaptapadi%20Hall!5e0!3m2!1sen!2sin!4v1699600000000!5m2!1sen!2sin"
-                    width="100%" height="100%" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+                <div class="ganesha-mantra-reveal" id="ganeshaMantraReveal">
+                    ॥ શ્રી ગણેશાય નમઃ ॥
+                </div>
+
+                <div class="reveal-shubh-vivah" id="revealShubhVivah">
+                    <span class="vivah-swirl">❦</span>
+                    <span class="vivah-fancy-text">શુભ વિવાહ</span>
+                    <span class="vivah-swirl vivah-swirl-r">❦</span>
+                </div>
+
+                <!-- LORD GANESHA DIVINE APPEARANCE -->
+                <div class="ganesha-blessing-stage" id="ganeshaBlessingStage">
+                    <div class="ganesha-mandala-halo">
+                        <svg class="mandala-spin-svg" viewBox="0 0 200 200" aria-hidden="true">
+                            <g stroke="#C89B54" fill="none" stroke-width="1" opacity="0.6">
+                                <circle cx="100" cy="100" r="88" stroke-dasharray="4 4"/>
+                                <circle cx="100" cy="100" r="74"/>
+                                <circle cx="100" cy="100" r="56" stroke-dasharray="2 5"/>
+                                <path d="M100,6 L108,32 L100,26 L92,32 Z M100,194 L108,168 L100,174 L92,168 Z M6,100 L32,92 L26,100 L32,108 Z M194,100 L168,92 L174,100 L168,108 Z" fill="#C89B54" opacity="0.5"/>
+                                <path d="M33,33 L54,48 L46,52 L48,60 Z M167,167 L146,152 L154,148 L152,140 Z M167,33 L152,54 L148,46 L140,48 Z M33,167 L48,146 L52,154 L60,152 Z" fill="#C89B54" opacity="0.4"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="sacred-diya diya-left" aria-hidden="true">
+                        <span class="diya-flame"></span>
+                        <span class="diya-bowl">🪔</span>
+                    </div>
+                    <div class="sacred-diya diya-right" aria-hidden="true">
+                        <span class="diya-flame"></span>
+                        <span class="diya-bowl">🪔</span>
+                    </div>
+
+                    <div class="ganesha-deity-wrap" id="ganeshaDeityWrap">
+                        <img src="images/ganpati.png?v=20270101" alt="શ્રી ગણેશજીનું પાવન દર્શન" class="ganesha-deity-img">
+                    </div>
+                </div>
+
+                <!-- COUPLE & WEDDING DATE REVEAL -->
+                <div class="date-reveal-panel" id="dateRevealPanel">
+                    <h1 class="reveal-couple-title">ધાર્મિક <span class="amp">સંગ</span> અંકિતા</h1>
+
+                    <div class="reveal-date-showcase" id="revealDateShowcase">
+                        <span class="reveal-date-single">૨૬/૦૧/૨૦૨૭</span>
+                        <span class="date-sep">•</span>
+                        <span class="reveal-day-single">મંગળવાર</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Scroll Down Cue (Instead of Button -> Scrolls Straight into Invitation Content) -->
+        <div class="scroll-cue hero-scroll-cue" id="scrollCue" role="button" tabindex="0" aria-label="આમંત્રણ વાંચવા નીચે સ્ક્રોલ કરો">
+            <span class="scroll-cue-text">નીચે સ્ક્રોલ કરો</span>
+            <div class="scroll-cue-mouse">
+                <div class="scroll-cue-wheel"></div>
             </div>
         </div>
     </section>
 
     <!-- ============================================================
-         SECTION 7 — RSVP
+         3. SCROLL-LINKED UNFURLING FAMILY SCROLL (GROOM'S SIDE FIRST)
     ============================================================ -->
-    <section id="rsvp" class="section rsvp-section">
-        <div class="section-header reveal">
-            <span class="section-icon">💌</span>
-            <h2 class="section-title section-title-alt">RSVP</h2>
-            <p class="section-sub-light reveal delay-1">
-                15 January 2027 સુધીમાં જાણ કરો
-            </p>
-            <div class="section-divider">
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
-                <span class="diamond" style="color:var(--gold-light)">◆</span>
-                <span class="line" style="background:linear-gradient(90deg,transparent,var(--gold-light),transparent)"></span>
+    <section id="familyScroll" class="family-scroll-section">
+        <div class="section-bg-wallpaper"></div>
+
+        <div class="scroll-container" id="scrollContainer">
+            <!-- Top Golden Roller -->
+            <div class="scroll-roller scroll-roller-top">
+                <div class="roller-knob knob-left"></div>
+                <div class="roller-cylinder"></div>
+                <div class="roller-knob knob-right"></div>
             </div>
-        </div>
 
-        <div class="rsvp-container">
-            <form class="rsvp-form reveal delay-2" id="rsvp-form" autocomplete="off">
+            <!-- Parchment Paper Body (smooth clip-path reveal) -->
+            <div class="scroll-parchment-body" id="scrollParchmentBody">
+                <div class="scroll-inner-content" id="scrollInnerContent">
+                    <div class="scroll-gold-border">
+                        <div class="scroll-header-ornament">⚜</div>
+                        <h2 class="scroll-main-title">શુભ લગ્ન નિમંત્રણ</h2>
+                        <p class="scroll-invitation-lead">
+                            સહર્ષ ખુશાલી સાથ જણાવવાનું કે અમારા કુળદેવી<br>
+                            <strong>શ્રી મોઢેશ્વરી માતા</strong>ની અસીમ કૃપાથી,
+                        </p>
 
-                <div class="form-group">
-                    <label>🧑 આપનું નામ *</label>
-                    <input type="text" name="name" placeholder="આપનું પૂરું નામ" required>
+                        <!-- Groom's Lineage FIRST -->
+                        <div class="lineage-card">
+                            <p class="lineage-names"><strong>અ. સૌ. વંદનાબેન અને શ્રી નીલેશભાઈ હર્ષદરાય ત્રિવેદી</strong> ના સુપુત્ર</p>
+                            <p class="lineage-couple-person">ચિ. ધાર્મિક</p>
+                            <p class="lineage-connector">ના શુભ લગ્ન</p>
+                        </div>
+
+                        <!-- Lotus & Vine Divider -->
+                        <div class="scroll-lotus-divider">
+                            <span class="vine-branch vine-left"></span>
+                            <span class="lotus-flower">🪷</span>
+                            <span class="vine-branch vine-right"></span>
+                        </div>
+
+                        <!-- Bride's Lineage SECOND -->
+                        <div class="lineage-card">
+                            <p class="lineage-names"><strong>અ. સૌ. હેતલબેન અને શ્રી અમિતભાઈ જીતેન્દ્રભાઈ પંડ્યા</strong> ની સુપુત્રી</p>
+                            <p class="lineage-couple-person">ચિ. અંકિતા</p>
+                            <p class="lineage-connector">સાથે</p>
+                        </div>
+
+                        <p class="scroll-invitation-closing">
+                            <strong>૨૬ જાન્યુઆરી ૨૦૨૭, મંગળવાર</strong>ના રોજ નિર્ધાર્યા છે,<br>
+                            તો આ શુભ પ્રસંગે સહભાગી થવા અમારું ભાવભર્યું આમંત્રણ છે.
+                        </p>
+
+                        <div class="scroll-footer-shlok">
+                            "માંગલ્યં તંતુનાનેન મમ જીવનહેતુના ।<br>
+                            કંઠે બધ્નામિ સુભગે સંજીવ શરદઃ શતમ્ ॥"
+                        </div>
+                    </div>
                 </div>
+            </div>
 
-                <div class="form-group">
-                    <label>👨‍👩‍👧‍👦 વ્યક્તિઓની સંખ્યા</label>
-                    <select name="guests">
-                        <option value="1" selected>1 વ્યક્તિ</option>
-                        <option value="2">2 વ્યક્તિ</option>
-                        <option value="3">3 વ્યક્તિ</option>
-                        <option value="4">4 વ્યક્તિ</option>
-                        <option value="5">5 વ્યક્તિ</option>
-                        <option value="6">6+ વ્યક્તિ</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>💬 સંદેશ / આશીર્વાદ</label>
-                    <textarea name="message" placeholder="Dharmik &amp; Ankita ને આશીર્વાદ / શુભકામના... 💕"></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">🙏 RSVP મોકલો 🙏</button>
-                <div class="form-message" id="rsvp-message"></div>
-            </form>
+            <!-- Bottom Golden Roller -->
+            <div class="scroll-roller scroll-roller-bottom" id="scrollRollerBottom">
+                <div class="roller-knob knob-left"></div>
+                <div class="roller-cylinder"></div>
+                <div class="roller-knob knob-right"></div>
+            </div>
         </div>
     </section>
 
     <!-- ============================================================
-         FOOTER
+         4. "CEREMONIES" SCHEDULE GRID (ALL 6 EVENTS IN GUJARATI)
     ============================================================ -->
-    <footer class="footer">
-        <div class="footer-hearts">
-            <span style="animation-delay:0s">💕</span>
-            <span style="animation-delay:0.3s">🌸</span>
-            <span style="animation-delay:0.6s">💍</span>
-            <span style="animation-delay:0.9s">🌸</span>
-            <span style="animation-delay:1.2s">💕</span>
+    <section id="ceremonies" class="ceremonies-section">
+        <!-- Gold Filigree Corners -->
+        <div class="ceremonies-filigree filigree-tl">❧</div>
+        <div class="ceremonies-filigree filigree-tr">❧</div>
+
+        <div class="ceremonies-header-wrap">
+            <span class="ceremonies-om-badge">🕉️</span>
+            <h2 class="ceremonies-title">માંગલિક પ્રસંગો</h2>
+            <div class="ceremonies-subtitle">આનંદ, ઉલ્લાસ અને પવિત્ર વિધિઓના શુભ અવસરો</div>
+            <div class="ceremonies-lotus-bar">
+                <span class="bar-line"></span>
+                <span class="bar-flower">🪷</span>
+                <span class="bar-line"></span>
+            </div>
         </div>
 
-        <div class="footer-namaste">🕉️</div>
-        <h2 class="footer-names">Dharmik &amp; <span class="bride-font">Ankita</span></h2>
-        <p class="footer-date">26 · January · 2027 · Bhavnagar</p>
+        <div class="ceremonies-grid-container">
+            <!-- 1. Mandap Muhurat -->
+            <div class="ceremony-card jharokha-card">
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <span class="ceremony-icon-badge">🪔</span>
+                </div>
+                <h3 class="ceremony-name">મંડપ મુહૂર્ત</h3>
+                <p class="ceremony-subtitle">ગણેશ સ્થાપના અને શુભ આરંભ</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૫ જાન્યુ ૨૦૨૭ • સોમવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">સવારે ૮:૧૫</span>
+                </div>
+            </div>
 
-        <div class="footer-divider"></div>
+            <!-- 2. Rudu Mameru -->
+            <div class="ceremony-card jharokha-card">
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <span class="ceremony-icon-badge">🎁</span>
+                </div>
+                <h3 class="ceremony-name">રૂડું મામેરું</h3>
+                <p class="ceremony-subtitle">મોસાળ પક્ષ તરફથી સ્નેહભર્યું મામેરું</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૫ જાન્યુ ૨૦૨૭ • સોમવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">સવારે ૧૦:૩૦</span>
+                </div>
+            </div>
 
-        <p class="footer-quote">
-            "બે દીવા ભેગા થઈ, એક જ્યોત બળી,<br>
-            Trivedi ને Pandya ઘર, ખુશી ફૂલ ઊગ્યાં."
-        </p>
+            <!-- 3. Haldi -->
+            <div class="ceremony-card jharokha-card">
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <span class="ceremony-icon-badge">🌻</span>
+                </div>
+                <h3 class="ceremony-name">હલ્દી રસમ</h3>
+                <p class="ceremony-subtitle">પીઠી ચોળી અને સ્નેહની હળદર</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૫ જાન્યુ ૨૦૨૭ • સોમવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">બપોરે ૪:૦૦</span>
+                </div>
+            </div>
 
-        <div class="footer-divider"></div>
+            <!-- 4. Ras Garba -->
+            <div class="ceremony-card jharokha-card">
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <img src="images/ras-garba.png?v=20270115" alt="રાસ ગરબા" class="ceremony-icon-img">
+                </div>
+                <h3 class="ceremony-name">રાસ ગરબા</h3>
+                <p class="ceremony-subtitle">સંગીત સંધ્યા અને રમઝટ રાસ</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૫ જાન્યુ ૨૦૨૭ • સોમવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">રાત્રે ૮:૦૦</span>
+                </div>
+            </div>
 
-        <div class="footer-family">
-            <p>— <strong>ત્રિવેદી પરિવાર</strong>, ભાવનગર 🙏</p>
+            <!-- 5. Jaan Prasthan -->
+            <div class="ceremony-card jharokha-card">
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <img src="images/jaan-prasthan.png?v=20270117" alt="જાન પ્રસ્થાન" class="ceremony-icon-img ceremony-icon-wide">
+                </div>
+                <h3 class="ceremony-name">જાન પ્રસ્થાન</h3>
+                <p class="ceremony-subtitle">ઢોલ-શરણાઈના તાલે વરઘોડો</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૬ જાન્યુ ૨૦૨૭ • મંગળવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">સવારે ૯:૦૦</span>
+                </div>
+            </div>
+
+            <!-- 6. Hast Melap (Main Ceremony Highlight) -->
+            <div class="ceremony-card jharokha-card highlight-main-ceremony">
+                <div class="main-event-ribbon">શુભ વિવાહ</div>
+                <div class="jharokha-arch-roof"></div>
+                <div class="ceremony-illustration">
+                    <img src="images/hast-melap.png?v=20270116" alt="હસ્તમેળાપ" class="ceremony-icon-img">
+                </div>
+                <h3 class="ceremony-name">હસ્તમેળાપ</h3>
+                <p class="ceremony-subtitle">વૈદિક મંત્રોચ્ચાર અને સપ્તપદી ફેરા</p>
+                <div class="ceremony-time-bar">
+                    <span class="event-date">૨૬ જાન્યુ ૨૦૨૭ • મંગળવાર</span>
+                    <span class="time-divider">|</span>
+                    <span class="event-time">સવારે ૧૧:૧૫</span>
+                </div>
+            </div>
         </div>
 
-        <p class="footer-credit">Made with 💕 for Dharmik &amp; Ankita's Special Day</p>
+        <!-- Scalloped Architectural Border -->
+        <div class="ceremonies-scallop-divider"></div>
+    </section>
+
+    <!-- ============================================================
+         6. ADDITIONAL UNFURLING SCROLLS (સ્નેહાધીન & બાળકોનો ટહુકો)
+    ============================================================ -->
+    <section id="additionalScrolls" class="additional-scrolls-section">
+        <div class="section-bg-wallpaper"></div>
+
+        <!-- Scroll: સ્નેહાધીન અને ટહુકો -->
+        <div class="mini-scroll-unit" id="scrollComplimentsUnit">
+            <div class="scroll-roller scroll-roller-top">
+                <div class="roller-knob knob-left"></div>
+                <div class="roller-cylinder"></div>
+                <div class="roller-knob knob-right"></div>
+            </div>
+
+            <div class="mini-scroll-body" id="scrollComplimentsBody">
+                <div class="mini-parchment-content">
+                    <div class="mini-scroll-crest">⚜</div>
+                    <h3 class="mini-scroll-title">સ્નેહાધીન</h3>
+
+                    <!-- Centered Elder Name -->
+                    <div class="snehadhin-center-name">
+                        સ્વ. ભગીરથીબેન વ્રજલાલ ત્રિવેદી
+                    </div>
+
+                    <!-- Pair-aligned 2-Column Grid: Women Left, Men Right (Harshadrai centered between Row 1 & 2) -->
+                    <div class="snehadhin-grid">
+                        <div class="sn-cell sn-left sn-r1">સ્વ. ભાવનાબેન હર્ષદરાય ત્રિવેદી</div>
+                        <div class="sn-cell sn-left sn-r2">ગં. સ્વ. શકુંતલાબેન હર્ષદરાય ત્રિવેદી</div>
+                        <div class="sn-cell sn-right sn-harshadrai">સ્વ. હર્ષદરાય વ્રજલાલ ત્રિવેદી</div>
+
+                        <div class="sn-cell sn-left sn-r3">અ. સૌ. વંદનાબેન નીલેશભાઈ ત્રિવેદી</div>
+                        <div class="sn-cell sn-right sn-r3">શ્રી નીલેશભાઈ હર્ષદરાય ત્રિવેદી</div>
+
+                        <div class="sn-cell sn-left sn-r4">અ. સૌ. પિંકીબેન બકુલભાઈ રાજ્યગુરુ</div>
+                        <div class="sn-cell sn-right sn-r4">શ્રી બકુલભાઈ હર્ષદરાય રાજ્યગુરુ</div>
+
+                        <div class="sn-cell sn-left sn-r5">અ. સૌ. હેતલબેન આનંદભાઈ દવે</div>
+                        <div class="sn-cell sn-right sn-r5">શ્રી આનંદભાઈ અરવિંદભાઈ દવે</div>
+
+                        <div class="sn-cell sn-left sn-r6">સ્વ. જાગૃતિબેન હર્ષદરાય ત્રિવેદી</div>
+                    </div>
+
+                    <div class="venue-note-divider">🪷</div>
+
+                    <!-- ટહુકો (merged inside સ્નેહાધીન page) -->
+                    <h3 class="mini-scroll-title tahuko-heading">ટહુકો</h3>
+                    <div class="tahuko-quote-box">
+                        <p class="tahuko-lines">
+                            “ઘરે વાગી રહ્યા છે ઢોલ-શરણાઈ અને આનંદનો ઉલ્લાસ છે,<br>
+                            મારા ભાઈના લગ્નમાં જરૂરથી આવજો, આપની હાજરી અમારા માટે ખાસ છે.”
+                        </p>
+                        <p class="tahuko-kids">— અનુષ્કા, હેત્વી, ધ્યાની, વેદ —</p>
+                    </div>
+
+                    <ul class="notes-items-list">
+                        <li><strong>📍 શુભ લગ્ન સ્થળ:</strong> સપ્તપદી હૉલ, સરદાર પટેલ ઇન્સ્ટિટ્યૂટ પાસે, કાળિયાબીડ, ભાવનગર, ગુજરાત – ૩૬૪૦૦૨</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="scroll-roller scroll-roller-bottom" id="scrollComplimentsBottom">
+                <div class="roller-knob knob-left"></div>
+                <div class="roller-cylinder"></div>
+                <div class="roller-knob knob-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         7. QUICK-ACTION ICONS & MODAL POPUP
+    ============================================================ -->
+    <section id="quickActions" class="quick-actions-section">
+        <div class="actions-heading">મહેમાન સુવિધાઓ</div>
+        <div class="quick-actions-bar">
+            <!-- Map Location -->
+            <button class="action-disc-btn" data-action="location" title="ગૂગલ મેપ પર લગ્ન સ્થળ જુઓ">
+                <span class="disc-glow"></span>
+                <span class="disc-icon">📍</span>
+                <span class="disc-text">લગ્ન સ્થળ</span>
+            </button>
+
+            <!-- Add to Calendar -->
+            <button class="action-disc-btn" data-action="calendar" title="તમારા કેલેન્ડરમાં તારીખ સાચવો">
+                <span class="disc-glow"></span>
+                <span class="disc-icon">📅</span>
+                <span class="disc-text">તારીખ સાચવો</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Clean White Modal Popup -->
+    <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-card-dialog">
+            <button class="modal-x-close" id="modalCloseX" aria-label="બંધ કરો">&times;</button>
+            <div class="modal-ornament">⚜</div>
+            <h3 class="modal-headline" id="modalTitle">શુભ લગ્ન સ્થળ</h3>
+            <p class="modal-copy" id="modalDesc">સપ્તપદી હૉલ, સરદાર પટેલ ઇન્સ્ટિટ્યૂટ પાસે, કાળિયાબીડ, ભાવનગર, ગુજરાત – ૩૬૪૦૦૨</p>
+            <div class="modal-actions-group">
+                <a href="https://maps.app.goo.gl/7t3FdpNeR38pcw5z8" target="_blank" rel="noopener" class="modal-primary-cta" id="modalPrimaryCta">મેપમાં ખોલો</a>
+                <button type="button" class="modal-secondary-cancel" id="modalSecondaryCancel">બંધ કરો</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         8. ROYAL CRIMSON & ANTIQUE GOLD PALACE FOOTER + COUNTDOWN
+    ============================================================ -->
+    <footer id="footer" class="golden-hour-footer">
+        <div class="footer-mist-sky"></div>
+        <div class="footer-brocade-grain"></div>
+        <div class="sunset-courtyard-silhouette"></div>
+
+        <div class="footer-centerpiece">
+            <!-- Live Real-Time Wedding Countdown -->
+            <div class="wedding-countdown-section" id="weddingCountdownWrap">
+                <div class="countdown-eyebrow">॥ શુભ વિવાહ કાઉન્ટડાઉન ॥</div>
+                <h3 class="countdown-heading">મંગલ લગ્નની શુભ ઘડીને બાકી સમય</h3>
+                <div class="countdown-grid" id="weddingCountdown" aria-live="polite">
+                    <div class="countdown-unit-card">
+                        <span class="countdown-value" id="cdDays">૦૦</span>
+                        <span class="countdown-label">દિવસ</span>
+                    </div>
+                    <div class="countdown-unit-card">
+                        <span class="countdown-value" id="cdHours">૦૦</span>
+                        <span class="countdown-label">કલાક</span>
+                    </div>
+                    <div class="countdown-unit-card">
+                        <span class="countdown-value" id="cdMinutes">૦૦</span>
+                        <span class="countdown-label">મિનિટ</span>
+                    </div>
+                    <div class="countdown-unit-card">
+                        <span class="countdown-value" id="cdSeconds">૦૦</span>
+                        <span class="countdown-label">સેકન્ડ</span>
+                    </div>
+                </div>
+                <p class="countdown-target-note" id="countdownStatusLine">૨૬/૦૧/૨૦૨૭ • મંગળવાર • હસ્તમેળાપ સવારે ૧૧:૧૫ કલાકે</p>
+            </div>
+
+            <!-- Royal Ivory & Gold Arch Blessing Card -->
+            <div class="footer-blessing-card">
+                <div class="canvas-gold-border">
+                    <div class="canvas-shlok">॥ સ્નેહ નિમંત્રણ ॥</div>
+                    <h2 class="easel-closing-quote">“આપની શુભ ઉપસ્થિતિ અમારા આનંદને દ્વિગુણિત કરશે”</h2>
+                    <div class="easel-lotus">🪷</div>
+                    <p class="easel-family-signoff">— ત્રિવેદી પરિવાર (ભાવનગર) —</p>
+                </div>
+            </div>
+
+            <!-- Royal RSVP Card (At Last) -->
+            <section id="rsvp" class="rsvp-card-wrap" aria-labelledby="rsvpHeading">
+                <div class="rsvp-inner-border">
+                    <div class="rsvp-eyebrow">॥ શુભ ઉપસ્થિતિ નોંધ (RSVP) ॥</div>
+                    <h3 class="rsvp-heading" id="rsvpHeading">આપની પધરામણીની જાણ કરશોજી</h3>
+                    <p class="rsvp-subtitle">લગ્ન પ્રસંગે આપના સ્વાગતની સુંદર વ્યવસ્થા માટે કૃપા કરીને વિગત જણાવો</p>
+
+                    <form id="rsvpForm" class="rsvp-form" novalidate>
+                        <div class="rsvp-field">
+                            <label for="rsvpName" class="rsvp-label">આપનું શુભ નામ *</label>
+                            <input type="text" id="rsvpName" name="name" class="rsvp-input" maxlength="120" required>
+                        </div>
+
+                        <div class="rsvp-field">
+                            <label for="rsvpGuests" class="rsvp-label">કુલ મહેમાનોની સંખ્યા</label>
+                            <select id="rsvpGuests" name="guests" class="rsvp-input rsvp-select">
+                                <option value="1">૧ વ્યક્તિ</option>
+                                <option value="2" selected>૨ વ્યક્તિ</option>
+                                <option value="3">૩ વ્યક્તિ</option>
+                                <option value="4">૪ વ્યક્તિ</option>
+                                <option value="5">૫ વ્યક્તિ</option>
+                                <option value="6">૬ વ્યક્તિ</option>
+                                <option value="8">૭ થી ૮ વ્યક્તિ</option>
+                                <option value="10">૯ થી ૧૦+ વ્યક્તિ</option>
+                            </select>
+                        </div>
+
+                        <div class="rsvp-field">
+                            <label for="rsvpMessage" class="rsvp-label">વર-વધૂ માટે શુભેચ્છા સંદેશ (વૈકલ્પિક)</label>
+                            <textarea id="rsvpMessage" name="message" class="rsvp-input rsvp-textarea" rows="2" maxlength="400"></textarea>
+                        </div>
+
+                        <div class="rsvp-error-msg" id="rsvpErrorMsg" role="alert" hidden></div>
+
+                        <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">
+                            ✨ ઉપસ્થિતિ નોંધાવો
+                        </button>
+                    </form>
+
+                    <div class="rsvp-success-box" id="rsvpSuccessBox" hidden>
+                        <div class="rsvp-success-icon">🙏</div>
+                        <h4 class="rsvp-success-title">આપનો હાર્દિક આભાર!</h4>
+                        <p class="rsvp-success-text" id="rsvpSuccessText">આપની શુભ ઉપસ્થિતિ સફળતાપૂર્વક નોંધાઈ ગઈ છે.</p>
+                        <button type="button" class="rsvp-reset-btn" id="rsvpResetBtn">અન્ય નોંધ ઉમેરો</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing names & credit -->
+            <div class="footer-names-row">ધાર્મિક <span class="footer-sang">સંગ</span> અંકિતા</div>
+            <div class="footer-date-line">૨૬ · જાન્યુઆરી · ૨૦૨૭ • સપ્તપદી હૉલ, ભાવનગર</div>
+            <p class="footer-credit">ત્રિવેદી પરિવાર તરફથી હાર્દિક નિમંત્રણ</p>
+        </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <!-- Main Logic & Animation Engine -->
+    <script src="js/main.js?v=20270113"></script>
 </body>
 </html>

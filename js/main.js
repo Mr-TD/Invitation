@@ -1,335 +1,661 @@
 /* ============================================================
-   Wedding Invitation — Dharmik & Ankita
-   Pure JavaScript: Animations, Countdown, LocalStorage DB
-   Gujarati Tradition · Bhavnagar · 26 Jan 2027
+   ROYAL INDIAN HERITAGE WEDDING INVITATION — 2026
+   Aditi & Rahul | 11 October 2026
+   Physics Engine, Particle Canvas, Scroll Triggers & Audio
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    // ==================== PRELOADER ====================
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const preloader = document.getElementById('preloader');
-            if (preloader) {
-                preloader.classList.add('fade-out');
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                    launchConfetti(60);
-                }, 1000);
-            }
-        }, 2600);
-    });
+    // ============================================================
+    // 1. WEB AUDIO SYNTHESIZER FALLBACK & BACKGROUND MUSIC
+    // ============================================================
+    const bgMusic     = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('musicToggle');
+    let isPlaying     = false;
+    let audioCtx      = null;
+    let synthInterval = null;
 
-    // ==================== FLOATING PETALS ====================
-    const petalContainer = document.querySelector('.floating-petals');
-    const PETALS = ['🌸', '🌺', '✿', '❀', '🪷', '🌼', '💮'];
-    if (petalContainer) {
-        setInterval(() => {
-            const el = document.createElement('div');
-            el.className = 'petal-float';
-            el.textContent = PETALS[Math.floor(Math.random() * PETALS.length)];
-            el.style.cssText = `
-                left: ${Math.random() * 100}%;
-                font-size: ${(Math.random() * 1.4 + 0.7).toFixed(1)}rem;
-                animation-duration: ${(Math.random() * 7 + 7).toFixed(1)}s;
-                animation-delay: ${(Math.random() * 2).toFixed(1)}s;
-            `;
-            petalContainer.appendChild(el);
-            setTimeout(() => el.remove(), 16000);
-        }, 900);
-    }
+    // Traditional Indian pentatonic scale frequencies (Raag Yaman / Bilawal notes in Hz)
+    const yamanScale = [220.00, 247.50, 277.18, 329.63, 370.00, 440.00, 495.00, 554.37, 659.25];
 
-    // ==================== SPARKLE CURSOR TRAIL ====================
-    const SPARKLE_CHARS = ['✦', '✧', '❋', '✵', '❈', '✺', '⊹', '✼'];
-    const SPARKLE_COLORS = ['#D4A843', '#E8B4B8', '#FFD700', '#F0D48A', '#FF8FA3'];
-    let sparkleThrottle = false;
-
-    document.addEventListener('mousemove', (e) => {
-        if (sparkleThrottle) return;
-        sparkleThrottle = true;
-        setTimeout(() => sparkleThrottle = false, 90);
-
-        const sp = document.createElement('div');
-        sp.className = 'sparkle';
-        sp.textContent = SPARKLE_CHARS[Math.floor(Math.random() * SPARKLE_CHARS.length)];
-        sp.style.left = `${e.clientX}px`;
-        sp.style.top  = `${e.clientY}px`;
-        sp.style.color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 1000);
-    });
-
-    // ==================== SCROLL REVEAL ====================
-    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-            }
-        });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => revealObserver.observe(el));
-
-    // ==================== NAVBAR SCROLL ====================
-    const nav = document.getElementById('mainNav');
-    window.addEventListener('scroll', () => {
-        if (nav) nav.classList.toggle('scrolled', window.scrollY > 80);
-    }, { passive: true });
-
-    // ==================== MOBILE MENU ====================
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks   = document.getElementById('navLinks');
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-        navLinks.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => navLinks.classList.remove('active'));
-        });
-    }
-
-    // ==================== COUNTDOWN TIMER ====================
-    const WEDDING = new Date('2027-01-26T11:00:00+05:30');
-
-    function pad(n) { return String(n).padStart(2, '0'); }
-
-    function updateCountdown() {
-        const now  = new Date();
-        const diff = WEDDING - now;
-
-        if (diff <= 0) {
-            ['days','hours','minutes','seconds'].forEach(id => {
-                const el = document.getElementById(`countdown-${id}`);
-                if (el) el.textContent = '00';
-            });
-            return;
+    function playIndianSitarNote(freq, dur = 1.2) {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
         }
 
-        const days    = Math.floor(diff / 86400000);
-        const hours   = Math.floor((diff % 86400000) / 3600000);
-        const minutes = Math.floor((diff % 3600000)  / 60000);
-        const seconds = Math.floor((diff % 60000)    / 1000);
+        const osc  = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-        setNum('countdown-days',    days);
-        setNum('countdown-hours',   pad(hours));
-        setNum('countdown-minutes', pad(minutes));
-        setNum('countdown-seconds', pad(seconds));
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        // Rich sympathetic harmonics
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
     }
 
-    function setNum(id, val) {
-        const el = document.getElementById(id);
-        if (!el || el.textContent === String(val)) return;
-        el.style.transform = 'scale(1.25)';
-        el.style.color = 'var(--gold-light)';
-        el.textContent = val;
-        setTimeout(() => {
-            el.style.transform = 'scale(1)';
-            el.style.color = '';
-        }, 250);
+    function startAmbientIndianChimes() {
+        if (synthInterval) return;
+        let step = 0;
+        synthInterval = setInterval(() => {
+            if (!isPlaying) return;
+            const note = yamanScale[step % yamanScale.length];
+            playIndianSitarNote(note, 2.0);
+            step = (step + Math.floor(Math.random() * 3 + 1)) % yamanScale.length;
+        }, 1200);
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    function stopAmbientIndianChimes() {
+        if (synthInterval) {
+            clearInterval(synthInterval);
+            synthInterval = null;
+        }
+    }
 
-    // ==================== GOOGLE SHEETS RSVP DATABASE ====================
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw936Vfg2BRnJhpP4cEGMEOCBQ-kx8f0106NfQcVAVldVHu8HZpNIwtRiZ2W72IZEJMwg/exec";
+    function toggleAudio() {
+        if (isPlaying) {
+            if (bgMusic) bgMusic.pause();
+            stopAmbientIndianChimes();
+            musicToggle.classList.remove('playing');
+            isPlaying = false;
+        } else {
+            let played = false;
+            if (bgMusic && bgMusic.currentSrc) {
+                bgMusic.play().then(() => {
+                    played = true;
+                }).catch(() => {
+                    // Autoplay restriction or source blocked -> use web audio synth
+                    startAmbientIndianChimes();
+                });
+            } else {
+                startAmbientIndianChimes();
+            }
+            musicToggle.classList.add('playing');
+            isPlaying = true;
+        }
+    }
 
-    const rsvpForm = document.getElementById('rsvp-form');
-    if (rsvpForm) {
-        rsvpForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
+    if (musicToggle) {
+        musicToggle.addEventListener('click', toggleAudio);
+    }
 
-            const name    = rsvpForm.querySelector('[name="name"]').value.trim();
-            const guests  = parseInt(rsvpForm.querySelector('[name="guests"]').value) || 1;
-            const message = rsvpForm.querySelector('[name="message"]').value.trim();
 
-            if (!name) {
-                showMsg('rsvp-message', 'કૃપા કરીને આપનું નામ આપો.', 'error');
+    // ============================================================
+    // 2. BLUSH-ROSE DOORS -> ROYAL CRIMSON GANESHA HERO & SCROLL
+    // ============================================================
+    const gateOverlay         = document.getElementById('gateOverlay');
+    const gateOpenBtn         = document.getElementById('gateOpenBtn');
+    const ivoryDoorsStage     = document.getElementById('ivoryDoorsStage');
+    const heroSection         = document.getElementById('hero');
+    const gateParticlesCanvas = document.getElementById('gateParticlesCanvas');
+
+    let gateTimers = [];
+    let isDoorRevealing = false;
+    let isDoorOpened    = false;
+
+    function clearGateTimers() {
+        gateTimers.forEach(t => clearTimeout(t));
+        gateTimers = [];
+    }
+
+    function playTempleBellChime() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const now = audioCtx.currentTime;
+            [528, 792, 1056].forEach((freq, idx) => {
+                const osc  = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = idx === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.09 / (idx + 1), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 2.2);
+            });
+        } catch (err) {
+            // Audio context blocked or unavailable
+        }
+    }
+
+    // Soft Blush Petals & Gold Dust Particle Engine for Screen 1
+    let gateParticlesAnimId = null;
+    const gatePetals = [];
+    const gateSparks = [];
+
+    function initGateParticles() {
+        if (!gateParticlesCanvas || !heroSection) return;
+        const ctx = gateParticlesCanvas.getContext('2d');
+
+        function resizeCanvas() {
+            if (!gateParticlesCanvas || !heroSection) return;
+            gateParticlesCanvas.width  = heroSection.clientWidth || window.innerWidth;
+            gateParticlesCanvas.height = heroSection.clientHeight || window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const petalColors = ['#F2B8B5', '#F3A84E', '#E88C54', '#F7D8B0'];
+        const sparkColors = ['#E5BA68', '#D4A346', '#F4D58D'];
+
+        for (let i = 0; i < 18; i++) {
+            gatePetals.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                size: Math.random() * 5 + 4,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: Math.random() * 0.6 + 0.3,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.022,
+                color: petalColors[i % petalColors.length],
+                alpha: Math.random() * 0.35 + 0.28
+            });
+        }
+
+        for (let i = 0; i < 24; i++) {
+            gateSparks.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 2 + 0.8,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: -(Math.random() * 0.35 + 0.12),
+                phase: Math.random() * Math.PI * 2,
+                color: sparkColors[i % sparkColors.length],
+                burst: false,
+                alpha: 1,
+                decay: 0
+            });
+        }
+
+        function tickGateParticles() {
+            const rect = heroSection.getBoundingClientRect();
+            const isHeroVisible = rect.bottom > -40 && rect.top < window.innerHeight + 40;
+
+            if (isHeroVisible) {
+                const w = gateParticlesCanvas.width;
+                const h = gateParticlesCanvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                gatePetals.forEach(p => {
+                    p.x += p.vx + Math.sin(p.y * 0.01) * 0.22;
+                    p.y += p.vy;
+                    p.rot += p.rotSpeed;
+                    if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+                    if (p.x > w + 20) p.x = -20;
+                    if (p.x < -20) p.x = w + 20;
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                for (let i = gateSparks.length - 1; i >= 0; i--) {
+                    const s = gateSparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.phase += 0.06;
+
+                    if (s.burst) {
+                        s.vy += 0.08;
+                        s.alpha -= s.decay;
+                        if (s.alpha <= 0) {
+                            gateSparks.splice(i, 1);
+                            continue;
+                        }
+                    } else {
+                        if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+                        s.alpha = 0.25 + Math.abs(Math.sin(s.phase)) * 0.55;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, s.alpha);
+                    ctx.fillStyle = s.color;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            gateParticlesAnimId = requestAnimationFrame(tickGateParticles);
+        }
+
+        if (!gateParticlesAnimId) {
+            gateParticlesAnimId = requestAnimationFrame(tickGateParticles);
+        }
+    }
+
+    function burstGateGoldSparkles(count = 45, yRatio = 0.5) {
+        if (!gateParticlesCanvas) return;
+        const cx = gateParticlesCanvas.width / 2;
+        const cy = gateParticlesCanvas.height * yRatio;
+        const palette = ['#F4D58D', '#E59A40', '#C49654', '#F2B8B5'];
+
+        for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 6 + 1.8;
+            gateSparks.push({
+                x: cx,
+                y: cy,
+                r: Math.random() * 2.8 + 1.4,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 1.5,
+                phase: 0,
+                color: palette[i % palette.length],
+                burst: true,
+                alpha: 1,
+                decay: Math.random() * 0.015 + 0.012
+            });
+        }
+    }
+
+    initGateParticles();
+
+    function startDoorRevealSequence() {
+        if (!gateOverlay || isDoorRevealing || isDoorOpened) return;
+        isDoorRevealing = true;
+        clearGateTimers();
+
+        // Step 1: Chime + start music + swing blush-rose doors open over Crimson Ganesha Hero
+        playTempleBellChime();
+        burstGateGoldSparkles(40, 0.54);
+        gateOverlay.classList.add('doors-opening');
+        if (heroSection) heroSection.classList.add('ganesha-active');
+
+        if (!isPlaying) {
+            toggleAudio();
+        }
+        if (musicToggle) musicToggle.classList.add('visible');
+
+        // Step 2: Doors clear & page scrolling unlocks immediately
+        gateTimers.push(setTimeout(() => {
+            gateOverlay.classList.add('doors-opened');
+            document.body.classList.remove('gate-locked');
+        }, 550));
+
+        gateTimers.push(setTimeout(() => {
+            gateOverlay.classList.add('cleared');
+        }, 1100));
+
+        // Step 3: Couple names, ૨૬/૦૧/૨૦૨૭ • મંગળવાર & scroll cue reveal
+        gateTimers.push(setTimeout(() => {
+            if (heroSection) heroSection.classList.add('date-revealed');
+            burstGateGoldSparkles(55, 0.56);
+            isDoorRevealing = false;
+            isDoorOpened = true;
+        }, 1550));
+    }
+
+    if (gateOpenBtn) {
+        gateOpenBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            startDoorRevealSequence();
+        });
+    }
+
+    if (ivoryDoorsStage) {
+        ivoryDoorsStage.addEventListener('click', () => {
+            startDoorRevealSequence();
+        });
+    }
+
+    const scrollCue = document.getElementById('scrollCue');
+    if (scrollCue) {
+        const scrollToFamily = () => {
+            const familySection = document.getElementById('familyScroll');
+            if (familySection) {
+                familySection.scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+        scrollCue.addEventListener('click', scrollToFamily);
+        scrollCue.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                scrollToFamily();
+            }
+        });
+    }
+
+
+    // ============================================================
+    // 3. SCROLL-LINKED UNFURLING SCROLLS ENGINE
+    // ============================================================
+    const scrollContainer       = document.getElementById('scrollContainer');
+    const scrollParchmentBody   = document.getElementById('scrollParchmentBody');
+    const scrollRollerBottom    = document.getElementById('scrollRollerBottom');
+
+    function updateMainFamilyScroll() {
+        if (!scrollContainer || !scrollParchmentBody) return;
+
+        const rect    = scrollContainer.getBoundingClientRect();
+        const vh      = window.innerHeight;
+        const startY  = vh * 0.85; // trigger start
+        const endY    = vh * 0.15; // fully unfurled
+
+        if (rect.top <= startY && rect.top >= endY) {
+            const progress = (startY - rect.top) / (startY - endY);
+            const clamped  = Math.max(0, Math.min(1, progress));
+            // Clip path inset from bottom: 100% (closed) down to 0% (open)
+            const insetBottom = (1 - clamped) * 100;
+            scrollParchmentBody.style.clipPath = `inset(0 0 ${insetBottom}% 0)`;
+        } else if (rect.top > startY) {
+            scrollParchmentBody.style.clipPath = 'inset(0 0 100% 0)';
+        } else {
+            scrollParchmentBody.style.clipPath = 'inset(0 0 0% 0)';
+        }
+    }
+
+    function updateMiniScroll(unitId, bodyId) {
+        const unit = document.getElementById(unitId);
+        const body = document.getElementById(bodyId);
+        if (!unit || !body) return;
+
+        const rect   = unit.getBoundingClientRect();
+        const vh     = window.innerHeight;
+        const startY = vh * 0.85;
+        const endY   = vh * 0.15;
+
+        if (rect.top <= startY && rect.top >= endY) {
+            const progress = (startY - rect.top) / (startY - endY);
+            const clamped  = Math.max(0, Math.min(1, progress));
+            body.style.clipPath = `inset(0 0 ${(1 - clamped) * 100}% 0)`;
+        } else if (rect.top > startY) {
+            body.style.clipPath = 'inset(0 0 100% 0)';
+        } else {
+            body.style.clipPath = 'inset(0 0 0% 0)';
+        }
+    }
+
+
+    // ============================================================
+    // 4. QUICK ACTIONS & MODAL SYSTEM WITH DYNAMIC .ICS CALENDAR
+    // ============================================================
+    const VENUE_MAP_URL       = 'https://maps.app.goo.gl/7t3FdpNeR38pcw5z8';
+    const modalBackdrop       = document.getElementById('modalBackdrop');
+    const modalCloseX          = document.getElementById('modalCloseX');
+    const modalSecondaryCancel = document.getElementById('modalSecondaryCancel');
+    const modalTitle           = document.getElementById('modalTitle');
+    const modalDesc            = document.getElementById('modalDesc');
+    const modalPrimaryCta      = document.getElementById('modalPrimaryCta');
+
+    function closeModal() {
+        if (modalBackdrop) modalBackdrop.classList.remove('active');
+    }
+
+    if (modalCloseX) modalCloseX.addEventListener('click', closeModal);
+    if (modalSecondaryCancel) modalSecondaryCancel.addEventListener('click', closeModal);
+    if (modalBackdrop) {
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) closeModal();
+        });
+    }
+
+    // Dynamic .ICS Calendar File Creator for Guests
+    function downloadWeddingCalendarFile() {
+        const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Trivedi Family Wedding//GU',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'SUMMARY:ધાર્મિક અને અંકિતા — શુભ વિવાહ (હસ્તમેળાપ) 💍',
+            'DESCRIPTION:ત્રિવેદી પરિવાર તરફથી ચિ. ધાર્મિક અને ચિ. અંકિતાના શુભ લગ્નનું હાર્દિક નિમંત્રણ. મુહૂર્ત: સવારે ૧૧:૧૫ કલાકે.',
+            'LOCATION:Saptpadi Hall near Sardar Patel Institute, Kaliyabid, Bhavnagar, Gujarat 364002',
+            'DTSTART:20270126T054500Z',
+            'DTEND:20270126T163000Z',
+            'STATUS:CONFIRMED',
+            'SEQUENCE:0',
+            'BEGIN:VALARM',
+            'TRIGGER:-P1D',
+            'DESCRIPTION:આવતીકાલે ધાર્મિક અને અંકિતાના શુભ વિવાહ છે!',
+            'ACTION:DISPLAY',
+            'END:VALARM',
+            'END:VEVENT',
+            'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.setAttribute('download', 'Dharmik-Ankita-Wedding.ics');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    document.querySelectorAll('.action-disc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const action = btn.dataset.action;
+
+            if (action === 'location') {
+                modalTitle.textContent = 'શુભ લગ્ન સ્થળ';
+                modalDesc.textContent  = 'સપ્તપદી હૉલ, સરદાર પટેલ ઇન્સ્ટિટ્યૂટ પાસે, કાળિયાબીડ, ભાવનગર, ગુજરાત – ૩૬૪૦૦૨';
+                modalPrimaryCta.textContent = 'ગૂગલ મેપમાં ખોલો';
+                modalPrimaryCta.href = VENUE_MAP_URL;
+                modalPrimaryCta.onclick = null;
+                modalBackdrop.classList.add('active');
+            } else if (action === 'calendar') {
+                modalTitle.textContent = 'કેલેન્ડરમાં તારીખ સાચવો';
+                modalDesc.textContent  = 'મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭ (સવારે ૧૧:૧૫ કલાકે હસ્તમેળાપ) ની રીમાઇન્ડર ફાઇલ તમારા ફોનના કેલેન્ડરમાં ઉમેરવા નીચે ક્લિક કરો.';
+                modalPrimaryCta.textContent = '.ICS કેલેન્ડર ડાઉનલોડ કરો';
+                modalPrimaryCta.href = '#';
+                modalPrimaryCta.onclick = (e) => {
+                    e.preventDefault();
+                    downloadWeddingCalendarFile();
+                    closeModal();
+                };
+                modalBackdrop.classList.add('active');
+            }
+        });
+    });
+
+    // Map Triggers on Ceremonies Cards
+    document.querySelectorAll('.venue-map-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const mapUrl = trigger.dataset.mapUrl || VENUE_MAP_URL;
+            window.open(mapUrl, '_blank', 'noopener');
+        });
+    });
+
+
+    // ============================================================
+    // 6. HIGH-PERFORMANCE MASTER SCROLL DISPATCHER (rAF Throttled)
+    // ============================================================
+    let isScrollTicking = false;
+
+    function onScrollFrame() {
+        updateMainFamilyScroll();
+        updateMiniScroll('scrollComplimentsUnit', 'scrollComplimentsBody');
+        isScrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!isScrollTicking) {
+            requestAnimationFrame(onScrollFrame);
+            isScrollTicking = true;
+        }
+    }, { passive: true });
+
+    // Initial check on load
+    requestAnimationFrame(onScrollFrame);
+
+
+    // ============================================================
+    // 7. LIVE REAL-TIME WEDDING COUNTDOWN (૨૬/૦૧/૨૦૨૭ • ૧૧:૧૫ IST)
+    // ============================================================
+    function startWeddingCountdown() {
+        const cdDays = document.getElementById('cdDays');
+        const cdHours = document.getElementById('cdHours');
+        const cdMinutes = document.getElementById('cdMinutes');
+        const cdSeconds = document.getElementById('cdSeconds');
+        const statusLine = document.getElementById('countdownStatusLine');
+
+        if (!cdDays || !cdHours || !cdMinutes || !cdSeconds) return;
+
+        const GUJARATI_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+        const toGujaratiNumber = (num) =>
+            String(num)
+                .padStart(2, '0')
+                .replace(/\d/g, (digit) => GUJARATI_DIGITS[Number(digit)]);
+
+        const weddingTimestamp = new Date('2027-01-26T11:15:00+05:30').getTime();
+        let countdownTimerId = null;
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = weddingTimestamp - now;
+
+            if (diff <= 0) {
+                cdDays.textContent = '૦૦';
+                cdHours.textContent = '૦૦';
+                cdMinutes.textContent = '૦૦';
+                cdSeconds.textContent = '૦૦';
+                if (statusLine) {
+                    statusLine.textContent = 'શુભ વિવાહનો મંગલ દિવસ આવી ગયો છે! 🪷';
+                }
+                if (countdownTimerId) {
+                    clearInterval(countdownTimerId);
+                    countdownTimerId = null;
+                }
                 return;
             }
 
-            const btn = rsvpForm.querySelector('.submit-btn');
-            const originalBtnText = btn.textContent;
-            btn.textContent = 'મોકલી રહ્યા છીએ...';
-            btn.disabled = true;
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            cdDays.textContent = toGujaratiNumber(days);
+            cdHours.textContent = toGujaratiNumber(hours);
+            cdMinutes.textContent = toGujaratiNumber(minutes);
+            cdSeconds.textContent = toGujaratiNumber(seconds);
+        }
+
+        updateCountdown();
+        countdownTimerId = setInterval(updateCountdown, 1000);
+    }
+
+    startWeddingCountdown();
+
+
+    // ============================================================
+    // 8. GUJARATI RSVP FORM SUBMISSION (FLASK /api/rsvp)
+    // ============================================================
+    function initRsvpForm() {
+        const form = document.getElementById('rsvpForm');
+        if (!form) return;
+
+        const nameInput = document.getElementById('rsvpName');
+        const guestsSelect = document.getElementById('rsvpGuests');
+        const messageInput = document.getElementById('rsvpMessage');
+        const errorBox = document.getElementById('rsvpErrorMsg');
+        const submitBtn = document.getElementById('rsvpSubmitBtn');
+        const successBox = document.getElementById('rsvpSuccessBox');
+        const successText = document.getElementById('rsvpSuccessText');
+        const resetBtn = document.getElementById('rsvpResetBtn');
+
+        const showError = (msg) => {
+            if (!errorBox) return;
+            errorBox.textContent = msg;
+            errorBox.hidden = false;
+        };
+
+        const clearError = () => {
+            if (!errorBox) return;
+            errorBox.textContent = '';
+            errorBox.hidden = true;
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError();
+
+            const name = nameInput?.value.trim() || '';
+            if (!name) {
+                showError('કૃપા કરીને આપનું શુભ નામ દાખલ કરો.');
+                nameInput?.focus();
+                return;
+            }
 
             const payload = {
-                name: name,
-                guests: guests,
-                message: message
+                name,
+                phone: '',
+                attendance: 'attending',
+                guests: Number(guestsSelect?.value || 1),
+                events: [],
+                message: messageInput?.value.trim() || '',
             };
 
+            const originalLabel = submitBtn ? submitBtn.textContent : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'નોંધ થઈ રહી છે...';
+            }
+
             try {
-                // Send directly to your Google Sheet webhook
-                await fetch(GOOGLE_SCRIPT_URL, {
+                const response = await fetch('/api/rsvp', {
                     method: 'POST',
-                    mode: 'no-cors', // standard for Google Apps Script Webhooks
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
                 });
+                const data = await response.json().catch(() => ({}));
 
-                showMsg('rsvp-message', `🙏 આભાર ${name}! આપનો RSVP નોંધાઈ ગયો છે. અમે આપની સાથે ઉજવણી કરવા ઉત્સુક છીએ! 🎊`, 'success');
-                launchConfetti(80);
-                rsvpForm.reset();
+                if (!response.ok || !data.ok) {
+                    throw new Error(data.error || 'નોંધ સાચવવામાં તકલીફ પડી છે, કૃપા કરીને ફરી પ્રયત્ન કરો.');
+                }
+
+                form.hidden = true;
+                if (successBox) {
+                    successBox.hidden = false;
+                }
+                if (successText) {
+                    successText.textContent = `${name} જી, આપના આગમનની શુભ નોંધ થઈ ગઈ છે. આપની સ્નેહભરી પધરામણીની અમે આતુરતાથી રાહ જોઈશું!`;
+                }
             } catch (err) {
-                showMsg('rsvp-message', 'ક્ષમા કરો, ફરીથી પ્રયત્ન કરો.', 'error');
+                showError(err.message || 'કૃપા કરીને ફરી પ્રયત્ન કરો.');
             } finally {
-                btn.textContent = originalBtnText;
-                btn.disabled = false;
-            }
-        });
-    }
-
-    function showMsg(id, text, type) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = text;
-        el.className = `form-message ${type}`;
-        setTimeout(() => el.classList.add('show'), 20);
-        setTimeout(() => el.classList.remove('show'), 6000);
-    }
-
-    // ==================== CONFETTI ====================
-    function launchConfetti(count = 70) {
-        const COLORS = ['#D4A843','#800020','#E8B4B8','#FFD700','#FF6B6B','#FFA500','#FF8FA3'];
-        for (let i = 0; i < count; i++) {
-            setTimeout(() => {
-                const c = document.createElement('div');
-                c.className = 'confetti-piece';
-                const size = (Math.random() * 10 + 5).toFixed(1);
-                c.style.cssText = `
-                    left: ${Math.random() * 100}vw;
-                    width: ${size}px;
-                    height: ${(Math.random() > .5 ? size : (Math.random()*5+3).toFixed(1))}px;
-                    background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
-                    border-radius: ${Math.random() > .5 ? '50%' : '2px'};
-                    animation-duration: ${(Math.random() * 3 + 2).toFixed(1)}s;
-                    animation-delay: ${(Math.random() * .6).toFixed(1)}s;
-                `;
-                document.body.appendChild(c);
-                setTimeout(() => c.remove(), 5500);
-            }, i * 25);
-        }
-    }
-
-    // ==================== PARTICLES ====================
-    const canvas = document.getElementById('particle-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        const resize = () => {
-            canvas.width  = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        class Particle {
-            constructor() { this.reset(); }
-            reset() {
-                this.x  = Math.random() * canvas.width;
-                this.y  = Math.random() * canvas.height;
-                this.vx = (Math.random() - .5) * .5;
-                this.vy = (Math.random() - .5) * .5;
-                this.r  = Math.random() * 1.8 + .4;
-                this.a  = Math.random() * .45 + .05;
-                this.c  = Math.random() > .5 ? '212,168,67' : '232,180,184';
-            }
-            update() {
-                this.x += this.vx; this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${this.c},${this.a})`;
-                ctx.fill();
-            }
-        }
-
-        const count = Math.min(90, Math.floor(window.innerWidth * window.innerHeight / 14000));
-        for (let i = 0; i < count; i++) particles.push(new Particle());
-
-        (function loop() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const d  = Math.hypot(dx, dy);
-                    if (d < 110) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(212,168,67,${.07 * (1 - d / 110)})`;
-                        ctx.lineWidth = .5;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalLabel;
                 }
             }
-            requestAnimationFrame(loop);
-        })();
-    }
+        });
 
-    // ==================== PARALLAX HERO ====================
-    window.addEventListener('scroll', () => {
-        const hero = document.querySelector('.hero-content');
-        if (hero) {
-            const s = window.scrollY;
-            hero.style.transform = `translateY(${s * 0.28}px)`;
-            hero.style.opacity   = Math.max(0, 1 - s / 700);
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                form.reset();
+                clearError();
+                if (successBox) successBox.hidden = true;
+                form.hidden = false;
+                nameInput?.focus();
+            });
         }
-    }, { passive: true });
-
-    // ==================== SMOOTH SCROLL ====================
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-            e.preventDefault();
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
-
-    // ==================== MUSIC TOGGLE ====================
-    const musicBtn = document.getElementById('musicToggle');
-    const bgMusic  = document.getElementById('bg-music');
-    let playing = false;
-    if (musicBtn && bgMusic) {
-        musicBtn.addEventListener('click', () => {
-            if (playing) { bgMusic.pause(); musicBtn.classList.remove('playing'); }
-            else         { bgMusic.play().catch(() => {}); musicBtn.classList.add('playing'); }
-            playing = !playing;
-        });
     }
 
-    // ==================== 3D TILT on CARDS ====================
-    document.querySelectorAll('.event-card, .countdown-item').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const r  = card.getBoundingClientRect();
-            const rx = ((e.clientY - r.top)  / r.height - .5) * 14;
-            const ry = ((e.clientX - r.left) / r.width  - .5) * -14;
-            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        });
-    });
+    initRsvpForm();
 
-    // ==================== SECTION TITLE GLOW ON ENTER ====================
-    const titleObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) {
-                const el = e.target;
-                el.style.textShadow = '0 0 50px rgba(212,168,67,.7)';
-                setTimeout(() => { el.style.transition = 'text-shadow 2.5s ease'; el.style.textShadow = 'none'; }, 400);
-                titleObserver.unobserve(el);
-            }
-        });
-    }, { threshold: .5 });
-    document.querySelectorAll('.section-title').forEach(t => titleObserver.observe(t));
-
-    console.log('💍 Dharmik & Ankita — Shubh Vivah 2027 (Pure JS) 🎊');
+    console.log('👑 ધાર્મિક સંગ અંકિતા — ત્રિવેદી પરિવાર શુભ વિવાહ ૨૦૨૭ તૈયાર છે');
 });
