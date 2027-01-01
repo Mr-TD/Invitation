@@ -561,57 +561,41 @@ body.gate-locked {
     color: #6E1320;
 }
 
-/* Front Door Nimantrak & Address Plate */
+/* Front Door Nimantrak & Address Text (No Box) */
 .door-nimantrak-card {
-    margin-top: 18px;
-    max-width: min(92vw, 460px);
-    padding: 13px 22px;
-    border-radius: 16px;
-    border: 2px solid #C49654;
-    background: linear-gradient(180deg, #FFFDF9 0%, #FBF0EC 100%);
-    box-shadow:
-        0 12px 28px rgba(92, 20, 32, 0.22),
-        0 0 18px rgba(212, 175, 55, 0.18),
-        inset 0 0 0 3px rgba(255, 255, 255, 0.92),
-        inset 0 0 0 4px rgba(196, 150, 84, 0.35);
+    margin-top: 16px;
+    max-width: min(94vw, 620px);
+    padding: 4px 12px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
     pointer-events: auto;
 }
 
 .door-nimantrak-line {
     font-family: var(--font-heading);
-    font-size: clamp(0.96rem, 2.85vw, 1.12rem);
+    font-size: clamp(1.12rem, 3.4vw, 1.38rem);
     font-weight: 700;
     line-height: 1.5;
     color: #580C18;
+    text-shadow: 0 1px 8px rgba(255, 245, 246, 0.92), 0 1px 2px rgba(255, 255, 255, 0.85);
     margin-bottom: 6px;
 }
 
 .door-address-line {
     font-family: var(--font-cormorant);
-    font-size: clamp(0.84rem, 2.4vw, 0.95rem);
-    font-weight: 600;
+    font-size: clamp(0.98rem, 2.9vw, 1.16rem);
+    font-weight: 700;
     line-height: 1.48;
     color: #4E1620;
-    padding-top: 5px;
-    border-top: 1px dashed rgba(196, 150, 84, 0.55);
+    text-shadow: 0 1px 8px rgba(255, 245, 246, 0.92), 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
 .door-meta-label {
     display: inline-block;
     font-weight: 800;
-    color: #6E1320;
+    color: #7D4613;
     margin-right: 4px;
-}
-
-.door-nimantrak-line .door-meta-label {
-    background: linear-gradient(135deg, #6E1320 0%, #982838 100%);
-    color: #FFFDF9;
-    font-size: 0.85em;
-    padding: 2px 9px;
-    border-radius: 999px;
-    border: 1px solid #D4A75A;
-    vertical-align: middle;
-    margin-right: 6px;
 }
 
 .door-meta-strong {
@@ -619,12 +603,16 @@ body.gate-locked {
     color: #4B0812;
 }
 
+.door-meta-phones {
+    display: inline-block;
+    margin-left: 3px;
+}
+
 .door-meta-phone {
     color: #6E1320;
     font-weight: 800;
     text-decoration: none;
-    border-bottom: 1.5px solid rgba(110, 19, 32, 0.55);
-    margin-left: 4px;
+    border-bottom: 1.5px solid rgba(110, 19, 32, 0.5);
 }
 
 .door-meta-phone:hover {
