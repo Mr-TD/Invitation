@@ -133,10 +133,110 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Soft Blush Petals & Gold Dust Particle Engine for Screen 1
+    // Soft Blush Petals & Gold Dust Particle Engine for Screen 1 (Theme-Aware)
+    const THEME_META = {
+        original: {
+            query: 'original',
+            metaColor: '#5C1216',
+            petals: ['#F2B8B5', '#F3A84E', '#E88C54', '#F7D8B0'],
+            sparks: ['#E5BA68', '#D4A346', '#F4D58D'],
+            burst: ['#F4D58D', '#E59A40', '#C49654', '#F2B8B5']
+        },
+        minimal: {
+            query: '1',
+            metaColor: '#7A3528',
+            petals: ['#D8C2A8', '#C69582', '#E8D9C5', '#B89566'],
+            sparks: ['#B89566', '#9C794E', '#D9C39E'],
+            burst: ['#C8A575', '#B89566', '#9A4A3A', '#E9DBC6']
+        },
+        royal: {
+            query: '2',
+            metaColor: '#052B21',
+            petals: ['#F6E5B2', '#D4AF37', '#4D9B82', '#F3D578'],
+            sparks: ['#F8E196', '#D4AF37', '#FCEAA7'],
+            burst: ['#F8E196', '#D4AF37', '#4D9B82', '#FFFDF6']
+        },
+        lotus: {
+            query: '3',
+            metaColor: '#7D344A',
+            petals: ['#F5CAD3', '#EAC1B3', '#DF9CAB', '#FBEAEF'],
+            sparks: ['#DEAA99', '#F3D1C6', '#C98C7A'],
+            burst: ['#F5CAD3', '#DEAA99', '#F9E5DE', '#C98C7A']
+        },
+        midnight: {
+            query: '4',
+            metaColor: '#0B142C',
+            petals: ['#F7D588', '#8AA6E8', '#E2B459', '#F6E4B7'],
+            sparks: ['#FCE29C', '#F7D588', '#E2B459'],
+            burst: ['#FCE29C', '#E2B459', '#A8C0F0', '#FAF6EC']
+        },
+        bandhani: {
+            query: '5',
+            metaColor: '#8E1212',
+            petals: ['#F5B82E', '#F97316', '#DC2626', '#FDE9A8'],
+            sparks: ['#FDE9A8', '#F5B82E', '#F4B841'],
+            burst: ['#FDE9A8', '#F5B82E', '#EA580C', '#FFFDF5']
+        },
+        'vow-envelope': {
+            query: '6',
+            metaColor: '#5B0E1D',
+            petals: ['#E2C2A8', '#B89054', '#8E1E32', '#F5E7D6'],
+            sparks: ['#D2A96B', '#B89054', '#EFE1CA'],
+            burst: ['#D2A96B', '#7A182B', '#EFE1CA', '#FFFDF9']
+        },
+        'bento-modern': {
+            query: '7',
+            metaColor: '#1A2E26',
+            petals: ['#C8D8C6', '#D2AC72', '#4E7A68', '#E9E4D8'],
+            sparks: ['#D2AC72', '#B8935A', '#E9E4D8'],
+            burst: ['#D2AC72', '#2B4C3F', '#E9E4D8', '#FFFFFF']
+        },
+        'mandap-palace': {
+            query: '8',
+            metaColor: '#4E140B',
+            petals: ['#F0C66B', '#D97A3E', '#F7E2B4', '#B8391E'],
+            sparks: ['#F5D284', '#CFA048', '#F7E2B4'],
+            burst: ['#F0C66B', '#CFA048', '#8C2F1D', '#FFFBF2']
+        },
+        'editorial-mag': {
+            query: '9',
+            metaColor: '#1F1917',
+            petals: ['#D2AC72', '#9C8362', '#EAD8B8', '#4A3B34'],
+            sparks: ['#B89258', '#D2AC72', '#EAD8B8'],
+            burst: ['#B89258', '#1F1917', '#EAD8B8', '#FFFDF9']
+        },
+        'kankotri-card': {
+            query: '10',
+            metaColor: '#284635',
+            petals: ['#DFA96B', '#B6CDBF', '#9E4234', '#F6E2C4'],
+            sparks: ['#DFA96B', '#C69156', '#F6E2C4'],
+            burst: ['#DFA96B', '#284635', '#9E4234', '#FFFDF7']
+        },
+        'pure-minimal': {
+            query: '11',
+            metaColor: '#FAF8F4',
+            petals: ['#D8CEBE', '#B59461', '#E5DDD0', '#9E8B70'],
+            sparks: ['#B59461', '#C8A876', '#E5DDD0'],
+            burst: ['#B59461', '#221E1B', '#E5DDD0', '#FFFFFF']
+        }
+    };
+
+    let activeThemeKey = 'original';
     let gateParticlesAnimId = null;
     const gatePetals = [];
     const gateSparks = [];
+
+    function updateParticlePaletteForTheme(themeKey) {
+        const cfg = THEME_META[themeKey] || THEME_META.original;
+        gatePetals.forEach((p, idx) => {
+            p.color = cfg.petals[idx % cfg.petals.length];
+        });
+        gateSparks.forEach((s, idx) => {
+            if (!s.burst) {
+                s.color = cfg.sparks[idx % cfg.sparks.length];
+            }
+        });
+    }
 
     function initGateParticles() {
         if (!gateParticlesCanvas || !heroSection) return;
@@ -150,8 +250,9 @@ document.addEventListener('DOMContentLoaded', () => {
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
-        const petalColors = ['#F2B8B5', '#F3A84E', '#E88C54', '#F7D8B0'];
-        const sparkColors = ['#E5BA68', '#D4A346', '#F4D58D'];
+        const initCfg = THEME_META[activeThemeKey] || THEME_META.original;
+        const petalColors = initCfg.petals;
+        const sparkColors = initCfg.sparks;
 
         for (let i = 0; i < 18; i++) {
             gatePetals.push({
@@ -250,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!gateParticlesCanvas) return;
         const cx = gateParticlesCanvas.width / 2;
         const cy = gateParticlesCanvas.height * yRatio;
-        const palette = ['#F4D58D', '#E59A40', '#C49654', '#F2B8B5'];
+        const palette = (THEME_META[activeThemeKey] || THEME_META.original).burst;
 
         for (let i = 0; i < count; i++) {
             const angle = Math.random() * Math.PI * 2;
@@ -649,6 +750,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (response && response.ok) {
                         const data = await response.json().catch(() => ({}));
                         if (data && data.ok) {
+                            if (data.sheet_configured && !data.synced_to_sheet) {
+                                throw new Error(
+                                    data.sheet_sync_error === 'http_401'
+                                        ? 'Google Sheet માં નોંધ થઈ નથી (401): કૃપા કરીને Google Apps Script ને "Who has access: Anyone" પર Deploy કરો.'
+                                        : `Google Sheet સિંક નિષ્ફળ (${data.sheet_sync_error || 'error'}) — લોકલ બેકઅપ સાચવેલ છે.`
+                                );
+                            }
                             saved = true;
                         }
                     } else if (response && response.status >= 400 && response.status !== 404 && response.status !== 405) {
@@ -659,9 +767,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Direct submission to Google Apps Script (used on GitHub Pages or static hosting)
                 if (!saved && GOOGLE_SHEET_WEBHOOK_URL) {
-                    await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    const sheetResp = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
                         method: 'POST',
-                        mode: 'no-cors',
+                        mode: 'cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             submitted_at: formatIstNow(),
@@ -670,6 +778,13 @@ document.addEventListener('DOMContentLoaded', () => {
                             message: payload.message,
                         }),
                     });
+                    if (!sheetResp.ok) {
+                        throw new Error(`Google Sheet HTTP ${sheetResp.status} — Apps Script "Anyone" એક્સેસ તપાસો.`);
+                    }
+                    const sheetData = await sheetResp.json().catch(() => ({}));
+                    if (sheetData && sheetData.ok === false) {
+                        throw new Error(sheetData.error || 'Google Sheet માં ડેટા સાચવવામાં તકલીફ પડી.');
+                    }
                     saved = true;
                 }
 
@@ -706,6 +821,136 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     initRsvpForm();
+
+
+    function replayEntranceGate() {
+        clearGateTimers();
+        isDoorRevealing = false;
+        isDoorOpened = false;
+        if (gateOverlay) {
+            gateOverlay.classList.remove('doors-opening', 'doors-opened', 'cleared', 'exiting-open');
+        }
+        if (heroSection) {
+            heroSection.classList.remove('ganesha-active', 'date-revealed');
+        }
+        document.body.classList.add('gate-locked');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+
+    // ============================================================
+    // 9. THEME PREVIEW STUDIO (ORIGINAL + 10 REFERENCE THEMES)
+    // ============================================================
+    function initThemeSwitcher() {
+        const bar = document.getElementById('themeSwitcherBar');
+        const entranceBtn = document.getElementById('themeBarEntranceBtn');
+        const minimizeBtn = document.getElementById('themeBarMinimizeBtn');
+        const restoreBtn = document.getElementById('themeBarRestoreBtn');
+        const tabButtons = Array.from(document.querySelectorAll('.theme-tab-btn'));
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+        if (!tabButtons.length) return;
+
+        const THEME_ALIASES = {
+            original: 'original',
+            '0': 'original',
+            '1': 'minimal',
+            minimal: 'minimal',
+            '2': 'royal',
+            royal: 'royal',
+            '3': 'lotus',
+            lotus: 'lotus',
+            '4': 'midnight',
+            midnight: 'midnight',
+            '5': 'bandhani',
+            bandhani: 'bandhani',
+            '6': 'vow-envelope',
+            'vow-envelope': 'vow-envelope',
+            envelope: 'vow-envelope',
+            '7': 'bento-modern',
+            'bento-modern': 'bento-modern',
+            bento: 'bento-modern',
+            '8': 'mandap-palace',
+            'mandap-palace': 'mandap-palace',
+            palace: 'mandap-palace',
+            '9': 'editorial-mag',
+            'editorial-mag': 'editorial-mag',
+            magazine: 'editorial-mag',
+            '10': 'kankotri-card',
+            'kankotri-card': 'kankotri-card',
+            ticket: 'kankotri-card',
+            '11': 'pure-minimal',
+            'pure-minimal': 'pure-minimal',
+            zen: 'pure-minimal',
+            clean: 'pure-minimal'
+        };
+
+        function applyTheme(rawKey, updateUrl = true) {
+            const key = THEME_ALIASES[String(rawKey || '').toLowerCase()] || 'original';
+            activeThemeKey = key;
+
+            if (key === 'original') {
+                document.body.removeAttribute('data-theme');
+            } else {
+                document.body.setAttribute('data-theme', key);
+            }
+
+            tabButtons.forEach((btn) => {
+                const isActive = btn.dataset.themeTarget === key;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                if (isActive && btn.scrollIntoView) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+
+            const metaCfg = THEME_META[key] || THEME_META.original;
+            if (themeColorMeta && metaCfg.metaColor) {
+                themeColorMeta.setAttribute('content', metaCfg.metaColor);
+            }
+            updateParticlePaletteForTheme(key);
+
+            if (updateUrl && window.history && window.history.replaceState) {
+                const url = new URL(window.location.href);
+                if (key === 'original') {
+                    url.searchParams.delete('theme');
+                } else {
+                    url.searchParams.set('theme', metaCfg.query);
+                }
+                window.history.replaceState(null, '', url.toString());
+            }
+        }
+
+        tabButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                applyTheme(btn.dataset.themeTarget, true);
+            });
+        });
+
+        if (entranceBtn) {
+            entranceBtn.addEventListener('click', () => {
+                replayEntranceGate();
+            });
+        }
+
+        if (minimizeBtn && bar && restoreBtn) {
+            minimizeBtn.addEventListener('click', () => {
+                bar.hidden = true;
+                restoreBtn.hidden = false;
+                document.body.classList.add('theme-bar-minimized');
+            });
+            restoreBtn.addEventListener('click', () => {
+                bar.hidden = false;
+                restoreBtn.hidden = true;
+                document.body.classList.remove('theme-bar-minimized');
+            });
+        }
+
+        const initialParam = new URLSearchParams(window.location.search).get('theme');
+        applyTheme(initialParam || 'original', false);
+    }
+
+    initThemeSwitcher();
 
     console.log('👑 ધાર્મિક સંગ અંકિતા — ત્રિવેદી પરિવાર શુભ વિવાહ ૨૦૨૭ તૈયાર છે');
 });
