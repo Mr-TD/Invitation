@@ -649,6 +649,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (response && response.ok) {
                         const data = await response.json().catch(() => ({}));
                         if (data && data.ok) {
+                            if (data.sheet_configured && !data.synced_to_sheet) {
+                                throw new Error(
+                                    data.sheet_sync_error === 'http_401'
+                                        ? 'Google Sheet માં નોંધ થઈ નથી (401): કૃપા કરીને Google Apps Script ને "Who has access: Anyone" પર Deploy કરો.'
+                                        : `Google Sheet સિંક નિષ્ફળ (${data.sheet_sync_error || 'error'}) — લોકલ બેકઅપ સાચવેલ છે.`
+                                );
+                            }
                             saved = true;
                         }
                     } else if (response && response.status >= 400 && response.status !== 404 && response.status !== 405) {
@@ -659,9 +666,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Direct submission to Google Apps Script (used on GitHub Pages or static hosting)
                 if (!saved && GOOGLE_SHEET_WEBHOOK_URL) {
-                    await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    const sheetResp = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
                         method: 'POST',
-                        mode: 'no-cors',
+                        mode: 'cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             submitted_at: formatIstNow(),
@@ -670,6 +677,13 @@ document.addEventListener('DOMContentLoaded', () => {
                             message: payload.message,
                         }),
                     });
+                    if (!sheetResp.ok) {
+                        throw new Error(`Google Sheet HTTP ${sheetResp.status} — Apps Script "Anyone" એક્સેસ તપાસો.`);
+                    }
+                    const sheetData = await sheetResp.json().catch(() => ({}));
+                    if (sheetData && sheetData.ok === false) {
+                        throw new Error(sheetData.error || 'Google Sheet માં ડેટા સાચવવામાં તકલીફ પડી.');
+                    }
                     saved = true;
                 }
 
