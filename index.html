@@ -630,17 +630,8 @@
                         </div>
 
                         <div class="rsvp-field">
-                            <label for="rsvpGuests" class="rsvp-label">કુલ મહેમાનોની સંખ્યા</label>
-                            <select id="rsvpGuests" name="guests" class="rsvp-input rsvp-select">
-                                <option value="1">૧ વ્યક્તિ</option>
-                                <option value="2" selected>૨ વ્યક્તિ</option>
-                                <option value="3">૩ વ્યક્તિ</option>
-                                <option value="4">૪ વ્યક્તિ</option>
-                                <option value="5">૫ વ્યક્તિ</option>
-                                <option value="6">૬ વ્યક્તિ</option>
-                                <option value="8">૭ થી ૮ વ્યક્તિ</option>
-                                <option value="10">૯ થી ૧૦+ વ્યક્તિ</option>
-                            </select>
+                            <label for="rsvpGuests" class="rsvp-label">કુલ મહેમાનોની સંખ્યા *</label>
+                            <input type="number" id="rsvpGuests" name="guests" class="rsvp-input" min="1" max="50" step="1" inputmode="numeric" required>
                         </div>
 
                         <div class="rsvp-field">
@@ -672,6 +663,6 @@
     </footer>
 
     <!-- Main Logic & Animation Engine -->
-    <script src="js/main.js?v=20270113"></script>
+    <script src="js/main.js?v=20270118"></script>
 </body>
 </html>

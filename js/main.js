@@ -569,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!form) return;
 
         const nameInput = document.getElementById('rsvpName');
-        const guestsSelect = document.getElementById('rsvpGuests');
+        const guestsInput = document.getElementById('rsvpGuests');
         const messageInput = document.getElementById('rsvpMessage');
         const errorBox = document.getElementById('rsvpErrorMsg');
         const submitBtn = document.getElementById('rsvpSubmitBtn');
@@ -600,11 +600,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const guestsRaw = Number(guestsInput?.value);
+            if (!Number.isInteger(guestsRaw) || guestsRaw < 1) {
+                showError('કૃપા કરીને કુલ મહેમાનોની યોગ્ય સંખ્યા દાખલ કરો.');
+                guestsInput?.focus();
+                return;
+            }
+
             const payload = {
                 name,
                 phone: '',
                 attendance: 'attending',
-                guests: Number(guestsSelect?.value || 1),
+                guests: guestsRaw,
                 events: [],
                 message: messageInput?.value.trim() || '',
             };
