@@ -1,15 +1,24 @@
 import json
 import os
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import requests
+from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, request, send_from_directory
 
-app = Flask(__name__, static_folder='.', static_url_path='')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+app = Flask(__name__, static_folder=None)
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RSVP_FILE = os.path.join(BASE_DIR, 'rsvp_responses.json')
 RSVP_LOCK = threading.Lock()
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def get_google_sheet_webhook_url():
+    return os.environ.get('GOOGLE_SHEET_WEBHOOK_URL', '').strip()
 
 
 def load_rsvp_entries():
@@ -26,6 +35,26 @@ def load_rsvp_entries():
 def save_rsvp_entries(entries):
     with open(RSVP_FILE, 'w', encoding='utf-8') as f:
         json.dump(entries, f, ensure_ascii=False, indent=2)
+
+
+def push_to_google_sheet(entry):
+    webhook_url = get_google_sheet_webhook_url()
+    if not webhook_url:
+        return False, 'webhook_not_configured'
+
+    payload = {
+        'submitted_at': entry['submitted_at_ist'],
+        'name': entry['name'],
+        'guests': entry['guests'],
+        'message': entry['message'],
+    }
+    try:
+        resp = requests.post(webhook_url, json=payload, timeout=10, allow_redirects=True)
+        if resp.status_code >= 400:
+            return False, f'http_{resp.status_code}'
+        return True, None
+    except requests.RequestException as exc:
+        return False, str(exc)
 
 
 @app.after_request
@@ -50,6 +79,7 @@ def handle_rsvp():
         total_guests = sum(int(e.get('guests') or 0) for e in attending_entries)
         return jsonify({
             'ok': True,
+            'google_sheet_configured': bool(get_google_sheet_webhook_url()),
             'total_responses': len(entries),
             'attending_families': len(attending_entries),
             'total_guests': total_guests,
@@ -72,21 +102,30 @@ def handle_rsvp():
         guests = int(payload.get('guests', 1))
     except (TypeError, ValueError):
         guests = 1
-    guests = max(1, min(guests, 20)) if attendance == 'attending' else 0
+    guests = max(1, min(guests, 50)) if attendance == 'attending' else 0
 
     raw_events = payload.get('events', [])
     events = [str(ev).strip()[:80] for ev in raw_events if str(ev).strip()] if (isinstance(raw_events, list) and attendance == 'attending') else []
 
+    now_utc = datetime.now(timezone.utc)
+    now_ist = now_utc.astimezone(IST)
+
     entry = {
-        'id': datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S%f'),
+        'id': now_utc.strftime('%Y%m%d%H%M%S%f'),
         'name': name,
         'phone': phone,
         'attendance': attendance,
         'guests': guests,
         'events': events,
         'message': message,
-        'submitted_at': datetime.now(timezone.utc).isoformat(),
+        'submitted_at': now_utc.isoformat(),
+        'submitted_at_ist': now_ist.strftime('%d/%m/%Y %I:%M:%S %p IST'),
     }
+
+    synced, sync_error = push_to_google_sheet(entry)
+    entry['synced_to_sheet'] = synced
+    if sync_error and sync_error != 'webhook_not_configured':
+        entry['sheet_sync_error'] = sync_error
 
     with RSVP_LOCK:
         entries = load_rsvp_entries()
@@ -95,6 +134,7 @@ def handle_rsvp():
 
     return jsonify({
         'ok': True,
+        'synced_to_sheet': synced,
         'message': 'આપની શુભ ઉપસ્થિતિ સફળતાપૂર્વક નોંધાઈ ગઈ છે.',
         'entry': entry,
     }), 201
@@ -103,7 +143,12 @@ def handle_rsvp():
 @app.route('/<path:path>')
 def static_files(path):
     normalized = path.replace('\\', '/').lstrip('/')
-    if normalized.endswith('.py') or normalized == 'rsvp_responses.json' or normalized.startswith('.'):
+    blocked_names = {'rsvp_responses.json', 'google_apps_script.js', '.env', '.env.example'}
+    if (
+        normalized in blocked_names
+        or normalized.endswith('.py')
+        or normalized.startswith('.')
+    ):
         abort(404)
     return send_from_directory('.', path)
 

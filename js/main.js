@@ -569,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!form) return;
 
         const nameInput = document.getElementById('rsvpName');
-        const guestsSelect = document.getElementById('rsvpGuests');
+        const guestsInput = document.getElementById('rsvpGuests');
         const messageInput = document.getElementById('rsvpMessage');
         const errorBox = document.getElementById('rsvpErrorMsg');
         const submitBtn = document.getElementById('rsvpSubmitBtn');
@@ -600,13 +600,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const guestsRaw = Number(guestsInput?.value);
+            if (!Number.isInteger(guestsRaw) || guestsRaw < 1) {
+                showError('કૃપા કરીને કુલ મહેમાનોની યોગ્ય સંખ્યા દાખલ કરો.');
+                guestsInput?.focus();
+                return;
+            }
+
             const payload = {
                 name,
                 phone: '',
                 attendance: 'attending',
-                guests: Number(guestsSelect?.value || 1),
+                guests: guestsRaw,
                 events: [],
                 message: messageInput?.value.trim() || '',
+            };
+
+            const GOOGLE_SHEET_WEBHOOK_URL =
+                'https://script.google.com/macros/s/AKfycbzbny06XEnbHRfhk2zIGTaNezQjLeQr6kXjUQKRncvs-wv6obYDpTo1PMuv0FfC0ZLgvg/exec';
+
+            const formatIstNow = () => {
+                try {
+                    return `${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST`;
+                } catch {
+                    return new Date().toISOString();
+                }
             };
 
             const originalLabel = submitBtn ? submitBtn.textContent : '';
@@ -616,15 +634,47 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                const response = await fetch('/api/rsvp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                });
-                const data = await response.json().catch(() => ({}));
+                let saved = false;
+                const isStaticHost =
+                    window.location.protocol === 'file:' ||
+                    window.location.hostname.endsWith('github.io');
 
-                if (!response.ok || !data.ok) {
-                    throw new Error(data.error || 'નોંધ સાચવવામાં તકલીફ પડી છે, કૃપા કરીને ફરી પ્રયત્ન કરો.');
+                if (!isStaticHost) {
+                    const response = await fetch('/api/rsvp', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    }).catch(() => null);
+
+                    if (response && response.ok) {
+                        const data = await response.json().catch(() => ({}));
+                        if (data && data.ok) {
+                            saved = true;
+                        }
+                    } else if (response && response.status >= 400 && response.status !== 404 && response.status !== 405) {
+                        const data = await response.json().catch(() => ({}));
+                        throw new Error(data.error || 'નોંધ સાચવવામાં તકલીફ પડી છે, કૃપા કરીને ફરી પ્રયત્ન કરો.');
+                    }
+                }
+
+                // Direct submission to Google Apps Script (used on GitHub Pages or static hosting)
+                if (!saved && GOOGLE_SHEET_WEBHOOK_URL) {
+                    await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            submitted_at: formatIstNow(),
+                            name: payload.name,
+                            guests: payload.guests,
+                            message: payload.message,
+                        }),
+                    });
+                    saved = true;
+                }
+
+                if (!saved) {
+                    throw new Error('નોંધ સાચવવામાં તકલીફ પડી છે, કૃપા કરીને ફરી પ્રયત્ન કરો.');
                 }
 
                 form.hidden = true;
