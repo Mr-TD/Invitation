@@ -134,7 +134,9 @@ def handle_rsvp():
 
     return jsonify({
         'ok': True,
+        'sheet_configured': bool(get_google_sheet_webhook_url()),
         'synced_to_sheet': synced,
+        'sheet_sync_error': sync_error if (sync_error and sync_error != 'webhook_not_configured') else None,
         'message': 'આપની શુભ ઉપસ્થિતિ સફળતાપૂર્વક નોંધાઈ ગઈ છે.',
         'entry': entry,
     }), 201
