@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Rasa:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css?v=20270122">
+    <link rel="stylesheet" href="css/themes.css?v=20270126">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 </head>
 <body class="gate-locked">
@@ -40,13 +41,13 @@
             <svg class="door-svg-defs" width="0" height="0" aria-hidden="true">
                 <defs>
                     <linearGradient id="doorGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#DFB66A"/>
-                        <stop offset="50%" stop-color="#B68034"/>
-                        <stop offset="100%" stop-color="#89591E"/>
+                        <stop offset="0%" style="stop-color: var(--door-gold-1, #DFB66A)"/>
+                        <stop offset="50%" style="stop-color: var(--door-gold-2, #B68034)"/>
+                        <stop offset="100%" style="stop-color: var(--door-gold-3, #89591E)"/>
                     </linearGradient>
                     <linearGradient id="doorWine" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#8A1C2C"/>
-                        <stop offset="100%" stop-color="#580C18"/>
+                        <stop offset="0%" style="stop-color: var(--door-wine-1, #8A1C2C)"/>
+                        <stop offset="100%" style="stop-color: var(--door-wine-2, #580C18)"/>
                     </linearGradient>
                     <!-- Corner Paisley (Kairi) & Lotus Filigree -->
                     <g id="doorCornerKairi">
@@ -657,7 +658,28 @@
         </div>
     </footer>
 
+    <!-- Theme Preview Switcher Bar (Original + 10 Reference Themes for Mobile & Desktop Testing) -->
+    <nav id="themeSwitcherBar" class="theme-switcher-bar" aria-label="આમંત્રણ થીમ પ્રીવ્યૂ">
+        <div class="theme-tabs-track" role="tablist">
+            <button type="button" class="theme-tab-btn active" role="tab" aria-selected="true" data-theme-target="original">Original</button>
+            <button type="button" class="theme-tab-btn" role="tab" aria-selected="false" data-theme-target="minimal">1 · Minimal</button>
+            <button type="button" class="theme-tab-btn" role="tab" aria-selected="false" data-theme-target="royal">2 · Royal</button>
+            <button type="button" class="theme-tab-btn" role="tab" aria-selected="false" data-theme-target="lotus">3 · Lotus</button>
+            <button type="button" class="theme-tab-btn" role="tab" aria-selected="false" data-theme-target="midnight">4 · Midnight</button>
+            <button type="button" class="theme-tab-btn" role="tab" aria-selected="false" data-theme-target="bandhani">5 · Bandhani</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="vow-envelope">6 · Envelope</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="bento-modern">7 · Bento</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="mandap-palace">8 · Palace</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="editorial-mag">9 · Magazine</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="kankotri-card">10 · Ticket</button>
+            <button type="button" class="theme-tab-btn theme-tab-layout" role="tab" aria-selected="false" data-theme-target="pure-minimal">11 · Pure Min</button>
+        </div>
+        <button type="button" class="theme-bar-toggle theme-bar-entrance" id="themeBarEntranceBtn" aria-label="પ્રવેશદ્વાર ફરી જુઓ" title="પ્રવેશદ્વાર ફરી જુઓ">🚪</button>
+        <button type="button" class="theme-bar-toggle" id="themeBarMinimizeBtn" aria-label="થીમ બાર છુપાવો" title="બાર છુપાવો">✕</button>
+    </nav>
+    <button type="button" class="theme-bar-restore" id="themeBarRestoreBtn" aria-label="થીમ બાર ખોલો" hidden>🎨 થીમ્સ</button>
+
     <!-- Main Logic & Animation Engine -->
-    <script src="js/main.js?v=20270123"></script>
+    <script src="js/main.js?v=20270126"></script>
 </body>
 </html>
